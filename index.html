@@ -493,6 +493,12 @@
         max-width: calc(100vw - 36px);
       }
     }
+  header .top {max-width:1060px}
+    .langs img.flag.active {outline:1px solid white;outline-offset:2px}
+    .projets-dropdown a,.CG-submenu a {white-space:normal;overflow-wrap:anywhere}
+    @media(max-width:940px){.top{flex-direction:column;align-items:flex-start;gap:14px}.header-right{width:100%;flex-wrap:wrap}}
+    @media(max-width:900px){nav{position:relative}.menu-CG,.menu-culture,.menu-projets{position:static}
+      nav .CG-dropdown,nav .culture-dropdown,nav .projets-dropdown{top:100%;left:0;right:auto;max-width:100%}}
   </style>
 </head>
 <body>
@@ -612,12 +618,13 @@
     </a>
   </div>
 </div>
-</div>
 </nav>
 <div aria-label="Choix de la langue" class="langs" role="navigation">
 <img alt="Français" class="flag" data-lang="fr" role="button" src="https://flagcdn.com/w20/fr.png" tabindex="0"/>
 <img alt="English" class="flag" data-lang="en" role="button" src="https://flagcdn.com/w20/gb.png" tabindex="0"/>
 <img alt="Português" class="flag" data-lang="pt" role="button" src="https://flagcdn.com/w20/pt.png" tabindex="0"/>
+<img alt="Italiano" class="flag" data-lang="it" role="button" src="https://flagcdn.com/w20/it.png" tabindex="0"/>
+<img alt="Deutsch" class="flag" data-lang="de" role="button" src="https://flagcdn.com/w20/de.png" tabindex="0"/>
 </div>
 </div>
 </div>
@@ -625,7 +632,7 @@
 <main>
 <!-- HOME CONTENT ONLY -->
 <section id="home">
-<div class="lang-block" data-lang="fr">
+<div class="lang-block" data-lang="fr" lang="fr">
 <h2>
       Présentation
      </h2>
@@ -639,7 +646,7 @@
       Les lecteurs peuvent proposer des articles, des projets ou des suggestions culturelles via le formulaire ci-dessous.
      </p>
 </div>
-<div class="lang-block hidden" data-lang="en">
+<div class="lang-block hidden" data-lang="en" lang="en">
 <h2>
       About
      </h2>
@@ -655,7 +662,7 @@ thirty degrees and relative humidity of seventy per cent.
       Readers are welcome to submit articles, projects, or cultural suggestions using the form below.
      </p>
 </div>
-<div class="lang-block hidden" data-lang="pt">
+<div class="lang-block hidden" data-lang="pt" lang="pt">
 <h2>
       Apresentação
      </h2>
@@ -670,6 +677,18 @@ trinta graus e uma humidade relativa de setenta por cento.
 <p class="muted">
       Os leitores podem enviar artigos, projetos ou sugestões culturais através do formulário abaixo.
      </p>
+</div>
+<div class="lang-block hidden" data-lang="it" lang="it">
+<h2>Presentazione</h2>
+<p>Pronti a partire per un viaggio tra le riflessioni e le discussioni future di Maceo Leal? Vi aspetta in camicia hawaiana sbottonata, con trenta gradi e un’umidità relativa del settanta per cento.</p>
+<h2>Contributi</h2>
+<p class="muted">Potete usare il modulo qui sotto per proporre articoli e progetti o per inviare suggerimenti culturali.</p>
+</div>
+<div class="lang-block hidden" data-lang="de" lang="de">
+<h2>Über diesen Blog</h2>
+<p>Seid ihr bereit für eine Reise in die Welt der Gedanken und Diskussionen, die Maceo Leal hier mit euch teilen wird? Er erwartet euch im aufgeknöpften Hawaiihemd, bei dreißig Grad und siebzig Prozent relativer Luftfeuchtigkeit.</p>
+<h2>Mitmachen</h2>
+<p class="muted">Über das folgende Formular könnt ihr Artikel und Projekte vorschlagen oder Kulturtipps einsenden.</p>
 </div>
 <form aria-label="Formulaire de contact" class="proposal-form" id="contact-form">
 <input name="section" type="hidden" value="contacts"/>
@@ -699,8 +718,7 @@ trinta graus e uma humidade relativa de setenta por cento.
 <footer>
    ©
    <span id="year">
-</span>
-   — Blog personnel
+</span> — <span id="blog-type">Blog personnel</span>
   </footer>
 <script>
    // Met à jour l'année dans le footer
@@ -709,11 +727,84 @@ trinta graus e uma humidade relativa de setenta por cento.
   // Fonction pour scroller en haut
   function showHome(){ window.scrollTo({top:0,behavior:'smooth'}) }
 
-  // Gestion des langues avec localStorage + accessibilité
+  const languages = ['fr','en','pt','it','de'];
+const menuTranslations = {"Accueil":["Accueil","Home","Início","Home","Startseite"],
+"Articles":["Articles","Articles","Artigos","Articoli","Artikel"],
+"Projets ▾":["Projets ▾","Projects ▾","Projetos ▾","Progetti ▾","Projekte ▾"],
+"Libres Pensées":["Libres Pensées","Free thoughts","Pensamentos livres","Pensieri liberi","Freie Gedanken"],
+"Bref":["Bref","In brief","Em resumo","In breve","Kurz gesagt"],
+"Droit de l'UE":["Droit de l'UE","EU law","Direito da UE","Diritto dell’UE","EU-Recht"],
+"Stage":["Stage","Internship","Estágio","Tirocinio","Praktikum"],
+"Modèle de Boltzmann":["Modèle de Boltzmann","Boltzmann model","Modelo de Boltzmann","Modello di Boltzmann","Boltzmann-Modell"],
+"Martingales":["Martingales","Martingales","Martingais","Martingale","Martingale"],
+"Pensées Bayesiennes":["Pensées Bayesiennes","Bayesian thoughts","Reflexões bayesianas","Riflessioni bayesiane","Bayessche Gedanken"],
+"Distributions":["Distributions","Distributions","Distribuições","Distribuzioni","Distributionen"],
+"EDP":["EDP","PDEs","EDP","EDP","Partielle Differentialgleichungen"],
+"Curiosités ▾":["Curiosités ▾","Curiosities ▾","Curiosidades ▾","Curiosità ▾","Kuriositäten ▾"],
+"Culture générale":["Culture générale","General knowledge","Cultura geral","Cultura generale","Allgemeinwissen"],
+"Morse":["Morse","Morse code","Código Morse","Codice Morse","Morsecode"],
+"Astronomie":["Astronomie","Astronomy","Astronomia","Astronomia","Astronomie"],
+"Chiromancie":["Chiromancie","Palm reading","Quiromancia","Chiromanzia","Handlesen"],
+"Hiéroglyphes":["Hiéroglyphes","Hieroglyphs","Hieróglifos","Geroglifici","Hieroglyphen"],
+"Échecs":["Échecs","Chess","Xadrez","Scacchi","Schach"],
+"Vino italiana":["Vino italiana","Italian wines","Vinhos italianos","Vini italiani","Italienische Weine"],
+"Caffè italien":["Caffè italien","Italian coffee","Café italiano","Caffè italiano","Italienischer Kaffee"],
+"Cucina italiana":["Cucina italiana","Italian cuisine","Cozinha italiana","Cucina italiana","Italienische Küche"],
+"Fromages et Vins":["Fromages et Vins","Cheese and wine","Queijos e vinhos","Formaggi e vini","Käse und Wein"],
+"Dolci italiani":["Dolci italiani","Italian desserts","Doces italianos","Dolci italiani","Italienische Süßspeisen"],
+"Storia italiana":["Storia italiana","Italian history","História italiana","Storia italiana","Italienische Geschichte"],
+"Politica italiana":["Politica italiana","Italian politics","Política italiana","Politica italiana","Italienische Politik"],
+"Cours A2–B1":["Cours A2–B1","A2–B1 course","Curso A2–B1","Corso A2–B1","Kurs A2–B1"],
+"Mots et phrases utiles":["Mots et phrases utiles","Useful words and phrases","Palavras e frases úteis","Parole e frasi utili","Nützliche Wörter und Sätze"],
+"Révisions":["Révisions","Review","Revisão","Ripasso","Wiederholung"],
+"Culture ▾":["Culture ▾","Culture ▾","Cultura ▾","Cultura ▾","Kultur ▾"],
+"Films":["Films","Films","Filmes","Film","Filme"],
+"Livres":["Livres","Books","Livros","Libri","Bücher"],
+"Musiques":["Musiques","Music","Música","Musica","Musik"]};
+const messages = {"footer":["Blog personnel","Personal blog","Blog pessoal","Blog personale","Persönlicher Blog"],
+"name":["Nom ou pseudo","Name or nickname","Nome ou apelido","Nome o pseudonimo","Name oder Pseudonym"],
+"email":["Email","Email","E-mail","E-mail","E-Mail-Adresse"],
+"message":["Votre message","Your message","Sua mensagem","Il tuo messaggio","Deine Nachricht"],
+"send":["Envoyer","Send","Enviar","Invia","Absenden"],
+"sending":["Envoi…","Sending…","Enviando…","Invio in corso…","Wird gesendet…"],
+"form":["Formulaire de contact","Contact form","Formulário de contato","Modulo di contatto","Kontaktformular"],
+"language":["Choix de la langue","Choose a language","Escolher idioma","Scegli la lingua","Sprache auswählen"],
+"required":["Veuillez renseigner au minimum l'email et le message.","Please enter your email address and message.","Preencha o e-mail e a mensagem.","Inserisci l’indirizzo e-mail e il messaggio.","Bitte gib deine E-Mail-Adresse und deine Nachricht ein."],
+"success":["Message envoyé et enregistré sur le serveur ✔","Message sent and saved on the server ✔","Mensagem enviada e salva no servidor ✔","Messaggio inviato e salvato sul server ✔","Nachricht gesendet und auf dem Server gespeichert ✔"],
+"saved":["Envoi impossible. Votre message a été téléchargé au format JSON.","Could not send. Your message was downloaded as a JSON file.","Falha no envio. A mensagem foi baixada em formato JSON.","Invio non riuscito. Il messaggio è stato scaricato in formato JSON.","Versand fehlgeschlagen. Deine Nachricht wurde als JSON-Datei heruntergeladen."],
+"failed":["Erreur : impossible d'enregistrer le message localement.","Could not save your message locally.","Não foi possível salvar a mensagem localmente.","Impossibile salvare il messaggio in locale.","Deine Nachricht konnte nicht lokal gespeichert werden."]};
+function translate(key) {
+  return messages[key][languages.indexOf(document.documentElement.lang)] || messages[key][0];
+}
+function setResult(key) {
+  const result = document.getElementById('cf-result');
+  result.dataset.key = key;
+  result.textContent = key ? translate(key) : '';
+}
+function translateHome(lang) {
+  document.querySelectorAll('nav a, .CG-group-toggle span:first-child').forEach(el => {
+    const original = el.dataset.original || el.textContent.trim();
+    if (!menuTranslations[original]) return;
+    el.dataset.original = original;
+    el.textContent = menuTranslations[original][languages.indexOf(lang)];
+  });
+  document.querySelector('.langs').setAttribute('aria-label',translate('language'));
+  document.getElementById('contact-form').setAttribute('aria-label',translate('form'));
+  for (const key of ['name','email','message']) {
+    document.getElementById('cf-'+key).placeholder = translate(key);
+    document.querySelector('label[for="cf-'+key+'"]').textContent = translate(key);
+  }
+  const submit = document.getElementById('cf-submit');
+  submit.textContent = translate(submit.disabled ? 'sending' : 'send');
+  setResult(document.getElementById('cf-result').dataset.key || '');
+  document.getElementById('blog-type').textContent = translate('footer');
+}
+// Gestion des langues avec localStorage + accessibilité
   (function() {
     const LANG_KEY = 'blog_lang';
 
     function setLang(lang) {
+    if (!['fr','en','pt','it','de'].includes(lang)) lang = 'fr';
       document.querySelectorAll('.lang-block').forEach(el => {
         el.classList.toggle('hidden', el.dataset.lang !== lang);
       });
@@ -723,6 +814,7 @@ trinta graus e uma humidade relativa de setenta por cento.
         img.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
       document.documentElement.lang = lang;
+    translateHome(lang);
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) { console.warn('localStorage inaccessible :', e); }
     }
 
@@ -855,7 +947,7 @@ function buildMailtoLink(email, subject, body) {
 
     // validation simple côté client
     if (!email || !message) {
-      resultEl.textContent = "Veuillez renseigner au minimum l'email et le message.";
+      setResult('required');
       resultEl.style.color = "var(--accent-cta)";
       return;
     }
@@ -872,9 +964,9 @@ function buildMailtoLink(email, subject, body) {
     // Mise à jour UI : disable boutons (si existants)
     submitBtn.disabled = true;
     if (mailBtn) mailBtn.disabled = true;
-    const prevSubmitText = submitBtn.textContent;
-    submitBtn.textContent = "Envoi…";
-    resultEl.textContent = "";
+    
+    submitBtn.textContent = translate('sending');
+    setResult('');
 
     // Tentative d'envoi serveur (si WORKER_URL fourni)
     const serverResp = await postToWorker(WORKER_URL, payload);
@@ -884,7 +976,7 @@ function buildMailtoLink(email, subject, body) {
       // si le worker renvoie un JSON { success: true } on affiche succès, sinon on vérifie le JSON
       const successFlag = serverResp.json && (serverResp.json.success === true);
       if (successFlag || serverResp.status === 200) {
-        resultEl.textContent = "Message envoyé et enregistré sur le serveur ✔";
+        setResult('success');
         resultEl.style.color = "green";
         // vider le formulaire
         nameEl.value = "";
@@ -892,7 +984,7 @@ function buildMailtoLink(email, subject, body) {
         msgEl.value = "";
         submitBtn.disabled = false;
         if (mailBtn) mailBtn.disabled = false;
-        submitBtn.textContent = prevSubmitText;
+        submitBtn.textContent = translate('send');
         return;
       } else {
         // réponse 200 mais content indique échec : on log et fallback
@@ -912,22 +1004,20 @@ function buildMailtoLink(email, subject, body) {
     }
 
     if (saved) {
-      resultEl.textContent = (serverResp.reason === "no-worker-configured")
-        ? "Aucun serveur configuré — votre message a été téléchargé en local (fichier JSON)."
-        : "Le serveur est indisponible — votre message a été sauvegardé en local (fichier JSON).";
+      setResult('saved');
       resultEl.style.color = "orange";
       // vider le formulaire
       nameEl.value = "";
       emailEl.value = "";
       msgEl.value = "";
     } else {
-      resultEl.textContent = "Erreur : impossible d'enregistrer le message localement.";
+      setResult('failed');
       resultEl.style.color = "crimson";
     }
 
     submitBtn.disabled = false;
     if (mailBtn) mailBtn.disabled = false;
-    submitBtn.textContent = prevSubmitText;
+    submitBtn.textContent = translate('send');
   });
 })();
   </script>
