@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feierabend</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:0 22px 70px;color:#192231;font:16px/1.6 Inter,Arial,sans-serif}a{color:#8b0000;text-decoration:none}a:hover{text-decoration:underline}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ddd}small,.fr,header{color:#576476;font-size:.9rem}h1,h2,h3{font-family:Merriweather,Georgia,serif;line-height:1.28}h1{font-size:clamp(38px,7vw,68px);margin:0;color:#8b0000}h2{font-size:1.6rem;margin:10px 0 18px}h3{margin:26px 0 10px}.hero{display:flex;align-items:end;justify-content:space-between;padding:34px 0 22px}.hero p{margin:6px 0}svg{width:32%;max-height:124px}nav{justify-content:start;gap:22px;border-bottom:1px solid #ddd;margin-bottom:28px}nav a{font-weight:600;color:#526073;padding:10px 0}nav [aria-current]{color:#8b0000;border-bottom:3px solid}main{display:grid;grid-template-columns:235px 1fr;gap:32px}aside a{display:block;color:inherit;padding:9px 10px;font-size:.92rem;border-radius:6px}aside [aria-current]{background:#f9eeee;color:#8b0000;font-weight:bold}aside b,.tag{font-size:.77rem;letter-spacing:.1em;color:#8b0000;text-transform:uppercase}aside b{display:block;margin:10px}article{min-width:0}.line{display:flex;gap:13px;align-items:center;border-bottom:1px solid #e3e7ed;padding:11px 0}.line div{flex:1}.note,fieldset,.card{border:0;background:#f5f7fa;padding:18px;border-radius:9px;margin:18px 0}.note{border-left:3px solid #8b0000}button,input,select,.next{font:inherit;border:1px solid #ccd3de;border-radius:7px;background:white;color:inherit;padding:8px 13px;cursor:pointer}button:hover,.next:hover{border-color:#8b0000;color:#8b0000}.play{color:#8b0000;border-radius:50%;width:40px;height:40px;padding:0;flex-shrink:0}.next{background:#8b0000;color:white;display:inline-block;margin-top:12px}.next:hover{color:white;background:#640000}input{flex:1;min-width:150px;cursor:text}select{max-width:100%}fieldset{min-width:0}fieldset button{margin:5px 5px 0 0}.good{color:#136642;background:#e2f5eb}.bad{color:#8b0000;background:#feeaea}.card{text-align:center;padding:35px 12px}.card h2{margin:26px 0}summary{cursor:pointer;color:#8b0000}details{margin:12px 0}progress{width:100%;accent-color:#8b0000}#status{color:#8b0000}
+@media(max-width:720px){body{padding:0 16px 50px}main{display:block}aside{margin-bottom:20px}nav{gap:15px;font-size:.9rem}svg{display:none}.hero{padding:22px 0 12px}header{font-size:.8rem}h2{font-size:1.4rem}}
+</style>
+<header><a href="index.html">← Blog de l’intranquilité</a><span>Curiosités / Allemand</span></header>
+<div class="hero"><div><h1 lang="de">Feierabend</h1><p>Parler allemand au quotidien · A2–B1</p></div>
+<svg viewBox="0 0 330 135" aria-hidden="true"><circle cx="230" cy="72" r="55" fill="#fbe8cd"/><path fill="white" stroke="#8b0000" stroke-width="2" d="M1 125h15V93h22v32h12V76h7V64h8V18l2-14 2 14v46h8v12h7v49h16V97h19v28h10V79h-7v-8h14v-7h76v7h14v8h-7v46h10v-25h10q1-25 21-29V57h4v14q18 4 21 29h9v25h8V93h18v32h10M129 79h90m-82 46V86h9v39m9 0V86h9v39m9 0V86h9v39m9 0V86h9v39M240 100h47m-160 25h95"/><circle cx="67" cy="46" r="10" stroke="#8b0000" stroke-width="2" fill="white"/></svg></div>
+<nav><a href="#cours">Cours A2–B1</a><a href="#lexique">Mots et phrases</a><a href="#revision">Révisions</a></nav>
+<div id="status" role="status"></div><div id="view"></div>
+<script>
+const data=`Se présenter
+Le verbe en deuxième position
+Dans une affirmation, le verbe conjugué occupe la deuxième place. Le premier groupe peut contenir plusieurs mots. « Anfang März » compte pour un seul groupe. Si tu commences par ce groupe, le sujet passe après le verbe.
+Hallo, ich heiße Alex. Und du?|Salut, je m’appelle Alex. Et toi ?
+Ich bin Camille. Ich komme aus Frankreich.|Moi, c’est Camille. Je viens de France.
+Seit wann wohnst du in Berlin?|Depuis quand habites-tu à Berlin ?
+Seit März mache ich hier ein Praktikum.|Je fais un stage ici depuis mars.
+der Vorname, die Vornamen|le prénom
+der Nachname, die Nachnamen|le nom de famille
+das Praktikum, die Praktika|le stage
+Freut mich, dich kennenzulernen.|Ravi de faire ta connaissance.
+Könnten Sie bitte langsamer sprechen?|Pourriez-vous parler plus lentement ?
+Wie schreibt man das?|Comment ça s’écrit ?
+Anfang März ___ ich nach Berlin.|fahre|ich fahre|fahren|Le groupe de temps est en tête, puis viennent le verbe et le sujet.
+Ich ___ 23 Jahre alt.|bin|habe|ist|Pour donner son âge, on utilise sein.
+Présente-toi en trois phrases et précise depuis quand tu vis ici.|Ich heiße Lou. Ich studiere Mathematik. Seit einer Woche wohne ich in Berlin.
+#
+Dans le métro
+Les verbes à particule séparable
+Dans une proposition principale au présent, la particule se place à la fin. Aussteigen donne « ich steige aus ». Avec un modal, l’infinitif reste entier à la fin. Gehen indique souvent un trajet à pied, fahren un trajet en véhicule.
+Entschuldigung, fährt diese Bahn zum Hauptbahnhof?|Excusez-moi, ce train va-t-il à la gare centrale ?
+Nein, Sie müssen umsteigen.|Non, vous devez changer.
+Wo steige ich am besten um?|Où vaut-il mieux que je change ?
+Steigen Sie an der nächsten Station aus.|Descendez à la prochaine station.
+das Gleis, die Gleise|la voie
+die Haltestelle, die Haltestellen|l’arrêt
+die Verspätung, die Verspätungen|le retard
+Wann fährt der Zug ab?|Quand le train part-il ?
+Ich gehe zu Fuß.|J’y vais à pied.
+Ich habe den Anschluss verpasst.|J’ai raté ma correspondance.
+Der Zug ___ um acht Uhr ab.|fährt|fahrt|abfährt|Fahren devient fährt à la troisième personne du singulier.
+Hier müssen wir ___.|umsteigen|steigen um|umzusteigen|Müssen appelle un infinitif sans zu.
+Demande à quelle heure le train arrive et si tu dois changer.|Wann kommt der Zug an? Muss ich umsteigen?
+#
+Au café
+Commander à l’accusatif
+Le complément direct de nehmen ou möchten est à l’accusatif. Au masculin, der devient den et ein devient einen. Au féminin et au neutre, les formes de l’article restent identiques au nominatif. Avec kein, la même règle donne keinen Kaffee.
+Was darf es sein?|Qu’est-ce que je vous sers ?
+Ich hätte gern einen Kaffee und ein Brötchen.|Je voudrais un café et un petit pain.
+Zum Mitnehmen oder hier trinken?|À emporter ou à boire ici ?
+Hier, bitte. Kann ich mit Karte zahlen?|Sur place, s’il vous plaît. Je peux payer par carte ?
+die Rechnung, die Rechnungen|l’addition, la facture
+das Trinkgeld|le pourboire
+der Beleg, die Belege|le reçu
+Zahlen wir zusammen oder getrennt?|On paie ensemble ou séparément ?
+Ist da Milch drin?|Il y a du lait dedans ?
+Das stimmt so.|Gardez la monnaie.
+Ich nehme ___ Tee.|einen|ein|eine|Der Tee est masculin et complément direct.
+Ich möchte ___ Wasser.|ein|einen|eine|Das Wasser est neutre.
+Commande un thé sans sucre et demande l’addition.|Ich hätte gern einen Tee ohne Zucker. Die Rechnung, bitte.
+#
+Chercher une chambre
+Le datif et les lieux
+Avec in, an ou auf, distingue le lieu où l’on se trouve (datif) de la destination (accusatif). « Ich bin in der Küche » indique où je suis. « Ich gehe in die Küche » indique où je vais. Après mit, bei et von, on emploie toujours le datif.
+Ist das Zimmer noch frei?|La chambre est-elle toujours disponible ?
+Ja, es liegt in einer ruhigen Straße.|Oui, elle se trouve dans une rue calme.
+Kann ich morgen zur Besichtigung kommen?|Puis-je venir demain pour la visite ?
+Gern. Wir treffen uns vor dem Haus.|Volontiers. On se retrouve devant l’immeuble.
+die Miete, die Mieten|le loyer
+die Kaution, die Kautionen|la caution, le dépôt de garantie
+die WG, die WGs|la colocation
+Sind die Nebenkosten inklusive?|Les charges sont-elles comprises ?
+Ich ziehe nächste Woche ein.|J’emménage la semaine prochaine.
+Die Heizung funktioniert nicht.|Le chauffage ne fonctionne pas.
+Ich gehe in ___ Küche.|die|der|den|La cuisine est la destination, donc accusatif féminin.
+Ich wohne bei ___ Freund.|einem|einen|ein|Bei impose le datif, ici masculin.
+Dis que tu habites en colocation et que tu vas au bureau.|Ich wohne in einer WG und gehe ins Büro.
+#
+Faire des projets
+Les modaux et l’heure
+Können exprime une possibilité, müssen une nécessité et dürfen une permission. Le modal se conjugue et l’autre verbe termine la phrase à l’infinitif. « Halb acht » désigne la moitié de l’heure qui mène à huit heures, donc 7 h 30.
+Hast du heute Abend Lust auf ein Bier?|Ça te dit de boire une bière ce soir ?
+Gern, aber ich muss noch arbeiten.|Volontiers, mais je dois encore travailler.
+Können wir uns um halb acht treffen?|On peut se retrouver à sept heures et demie ?
+Ja, das passt mir gut.|Oui, ça me va bien.
+die Verabredung, die Verabredungen|le rendez-vous entre amis
+der Eingang, die Eingänge|l’entrée
+übermorgen|après-demain
+Ich bin gleich da.|J’arrive tout de suite.
+Darf ich mich dazusetzen?|Puis-je me joindre à vous ?
+Leider kann ich heute nicht.|Malheureusement, je ne peux pas aujourd’hui.
+Wir ___ morgen früh aufstehen.|müssen|muss|musst|À la première personne du pluriel, müssen garde sa forme infinitive.
+Um halb neun = ___|8 h 30|9 h 30|9 h 15|La prochaine heure pleine est neuf heures.
+Propose de se voir demain à 18 h 30.|Können wir uns morgen um halb sieben treffen?
+#
+Raconter son week-end
+Le passé composé allemand
+Le Perfekt associe haben ou sein au participe passé final. Beaucoup de verbes de déplacement avec changement de lieu prennent sein. Les verbes réguliers donnent souvent ge…t, comme gemacht. Avec une particule séparable, ge se glisse après la particule, comme dans eingekauft. Les verbes en -ieren donnent -iert sans ge.
+Was hast du am Wochenende gemacht?|Qu’as-tu fait ce week-end ?
+Ich bin nach Potsdam gefahren.|Je suis allé à Potsdam.
+Und wie hat es dir gefallen?|Et ça t’a plu ?
+Sehr gut! Wir haben den Park besucht.|Beaucoup ! Nous avons visité le parc.
+der Ausflug, die Ausflüge|l’excursion
+die Ausstellung, die Ausstellungen|l’exposition
+vorgestern|avant-hier
+Ich habe lange geschlafen.|J’ai dormi longtemps.
+Wir sind zu Hause geblieben.|Nous sommes restés à la maison.
+Ich war zum ersten Mal dort.|J’y étais pour la première fois.
+Gestern ___ ich spät angekommen.|bin|habe|werde|Ankommen se construit avec sein.
+Wir haben im Park ___.|fotografiert|gefotografiert|fotografieren|Les verbes en -ieren forment leur participe sans ge.
+Raconte un trajet et une activité au passé.|Ich bin ans Meer gefahren und habe dort gebadet.
+#
+À l’institut
+Expliquer avec weil et dass
+Weil introduit une cause et dass le contenu d’une pensée. Dans les deux cas, le verbe conjugué se place à la fin de la subordonnée. Avec deux verbes, on obtient « weil ich arbeiten muss ». Si la subordonnée ouvre la phrase, le verbe principal suit la virgule.
+Kommst du heute zum Seminar?|Tu viens au séminaire aujourd’hui ?
+Ja, aber ich komme später, weil ich noch einen Termin habe.|Oui, mais j’arriverai plus tard parce que j’ai encore un rendez-vous.
+Weißt du, wann der Vortrag anfängt?|Sais-tu quand commence l’exposé ?
+Ich glaube, dass er um zwei anfängt.|Je crois qu’il commence à deux heures.
+der Beweis, die Beweise|la démonstration
+die Gleichung, die Gleichungen|l’équation
+die Voraussetzung, die Voraussetzungen|l’hypothèse, la condition préalable
+Wie kommt man auf diese Formel?|Comment obtient-on cette formule ?
+Ich habe den letzten Schritt nicht verstanden.|Je n’ai pas compris la dernière étape.
+Darf ich kurz eine Frage stellen?|Puis-je poser une petite question ?
+Ich bleibe hier, weil ich noch ___.|arbeiten muss|muss arbeiten|arbeite muss|Le modal conjugué ferme la subordonnée.
+Weil ich krank bin, ___ heute zu Hause.|bleibe ich|ich bleibe|ich bleiben|La subordonnée occupe la première position.
+Dis que tu penses que la preuve est correcte et explique pourquoi.|Ich glaube, dass der Beweis stimmt, weil alle Voraussetzungen erfüllt sind.
+#
+Déplacer un rendez-vous
+Les demandes polies au Konjunktiv II
+Könnte, hätte et wäre permettent d’atténuer une demande. Avec würden, place l’infinitif à la fin. Pour une question indirecte sans mot interrogatif, emploie ob et mets le verbe conjugué à la fin. « Hast du Zeit? » devient « Weißt du schon, ob du Zeit hast? ».
+Guten Tag, ich würde gern meinen Termin verschieben.|Bonjour, je voudrais déplacer mon rendez-vous.
+Wäre Donnerstag für Sie möglich?|Jeudi vous conviendrait-il ?
+Könnten Sie mir sagen, ob vormittags noch etwas frei ist?|Pourriez-vous me dire s’il reste un créneau le matin ?
+Ja, um zehn hätten wir noch einen Termin.|Oui, il nous resterait un créneau à dix heures.
+der Antrag, die Anträge|la demande administrative
+die Bescheinigung, die Bescheinigungen|l’attestation
+die Unterlagen|les documents, les pièces du dossier
+Was muss ich mitbringen?|Que dois-je apporter ?
+Könnten Sie das bitte wiederholen?|Pourriez-vous répéter, s’il vous plaît ?
+Vielen Dank für Ihre Hilfe.|Merci beaucoup pour votre aide.
+___ Sie mir bitte helfen?|Könnten|Könntest|Könnte|Avec le vouvoiement Sie, on utilise könnten.
+Wissen Sie, ob der Termin noch ___?|frei ist|ist frei|frei sein|Ob introduit une subordonnée.
+Demande poliment si une visite le vendredi serait possible.|Könnten Sie mir sagen, ob eine Besichtigung am Freitag möglich wäre?
+#
+Donner son avis
+La concession et la conséquence
+Obwohl introduit un obstacle qui n’empêche pas l’action. Le verbe conjugué vient à la fin. Trotzdem ouvre une principale et est suivi du verbe. Deshalb suit le même ordre mais exprime une conséquence logique. Compare « Es regnet. Trotzdem gehe ich raus. » et « Es regnet. Deshalb bleibe ich hier. ».
+Wie findest du das Leben in Berlin?|Comment trouves-tu la vie à Berlin ?
+Obwohl die Stadt groß ist, fühle ich mich hier wohl.|Même si la ville est grande, je m’y sens bien.
+Mir ist es hier manchmal zu laut.|Moi, je trouve ça parfois trop bruyant ici.
+Das stimmt. Trotzdem möchte ich bleiben.|C’est vrai. Malgré tout, j’aimerais rester.
+der Vorteil, die Vorteile|l’avantage
+der Nachteil, die Nachteile|l’inconvénient
+die Meinung, die Meinungen|l’avis, l’opinion
+Das sehe ich anders.|Je ne suis pas de cet avis.
+Da hast du recht.|Là, tu as raison.
+Es kommt darauf an.|Ça dépend.
+Es ist teuer. Trotzdem ___ hier.|wohne ich|ich wohne|ich wohnen|Trotzdem est en première position, le verbe en deuxième.
+___ es regnet, gehen wir spazieren.|Obwohl|Trotzdem|Deshalb|Le verbe est à la fin de la subordonnée.
+Donne un avantage et un inconvénient de ton quartier.|Obwohl die Miete hoch ist, wohne ich gern hier. Der Park ist ganz nah.
+#
+Résoudre un problème
+Les propositions relatives
+Le nom précédent donne le genre et le nombre du pronom relatif. Sa fonction dans la relative détermine le cas. Avec der Zug, on dit « der ankommt » (sujet), « den ich nehme » (objet direct) et « mit dem ich fahre » (datif après mit). Le verbe conjugué termine la relative.
+Ich suche eine Tasche, die ich im Zug vergessen habe.|Je cherche un sac que j’ai oublié dans le train.
+War das der Zug, der aus Hamburg kam?|C’était le train qui venait de Hambourg ?
+Ja, das ist der Zug, mit dem ich gefahren bin.|Oui, c’est le train que j’ai pris.
+Dann wenden Sie sich bitte an das Fundbüro.|Dans ce cas, adressez-vous au bureau des objets trouvés.
+der Verlust, die Verluste|la perte
+der Rucksack, die Rucksäcke|le sac à dos
+das Fundbüro, die Fundbüros|le bureau des objets trouvés
+An wen kann ich mich wenden?|À qui puis-je m’adresser ?
+Ich möchte etwas melden.|Je voudrais signaler quelque chose.
+Wie kann ich Sie erreichen?|Comment puis-je vous joindre ?
+Das ist der Koffer, ___ ich suche.|den|der|dem|Le pronom est complément direct de suchen au masculin.
+Das ist die Frau, mit ___ ich gesprochen habe.|der|die|dem|Mit impose le datif féminin.
+Décris un objet perdu et indique où tu l’as laissé.|Ich suche einen schwarzen Rucksack, den ich gestern im Bus vergessen habe.`
+const lessons=data.split('\n#\n').map(s=>{let [title,rule,note,...a]=s.split('\n'),rows=a.map(x=>x.split('|'));return {title,rule,note,items:rows.slice(0,10),quiz:rows.slice(10,12),task:rows[12]}})
+const all=lessons.flatMap((l,i)=>l.items.map(([de,fr],j)=>({de,fr,i,j})))
+const $=s=>document.querySelector(s),view=$('#view'),tag=i=>i<5?'A2':'B1'
+let done=new Set()
+try{done=new Set(JSON.parse(localStorage.feierabend1||'[]'))}catch{}
+function play(de){return '<button class="play" data-say="'+de+'" aria-label="Écouter en allemand">▶</button>'}
+function line([de,fr]){return '<div class="line">'+play(de)+'<div><strong lang="de">'+de+'</strong><div class="fr">'+fr+'</div></div></div>'}
+document.addEventListener('click',e=>{
+let de=e.target.dataset.say;if(!de)return
+let status=$('#status');status.textContent=''
+function failed(){status.textContent='Lecture vocale indisponible sur cet appareil.'}
+try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(de);u.lang='de-DE';u.rate=.88;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))failed()};speechSynthesis.speak(u)}catch{failed()}
+})
+function course(i){
+let l=lessons[i]
+view.innerHTML='<main><aside><details '+(innerWidth>720?'open':'')+'><summary>Sommaire · <span id="count"></span></summary><progress max="20" aria-label="Questions réussies"></progress>'+lessons.map((x,k)=>(k===0?'<b>A2 · Les bases</b>':k===5?'<b>B1 · Conversation</b>':'')+'<a '+(k===i?'aria-current="page"':'')+' href="#cours-'+(k+1)+'">'+(k+1)+'. '+x.title+'</a>').join('')+'</details></aside><article><span class="tag">'+tag(i)+' · Leçon '+(i+1)+' / 10</span><h2>'+l.title+'</h2>'+l.items.slice(0,4).map(line).join('')+'<h3>'+l.rule+'</h3><div class="note">'+l.note+'</div><details><summary>6 mots et expressions à retenir</summary>'+l.items.slice(4).map(line).join('')+'</details><h3>À toi de jouer</h3>'+l.quiz.map(([q,...a],j)=>'<fieldset><strong lang="de">'+q+'</strong><br>'+shuffle(a.slice(0,3)).map(x=>'<button lang="de">'+x+'</button>').join('')+'<div role="status"></div></fieldset>').join('')+'<p>'+l.task[0]+'</p><details><summary>Voir une réponse possible</summary><p lang="de">'+play(l.task[1])+' '+l.task[1]+'</p></details><div class="row">'+(i?'<a href="#cours-'+i+'">← Précédent</a>':'')+'<a class="next" href="#'+(i===9?'revision':'cours-'+(i+2))+'">'+(i===9?'Réviser':lessons[i+1].title)+' →</a></div></article></main>'
+function progress(){$('#count').textContent=done.size+'/20 réussies';$('progress').value=done.size}progress()
+document.querySelectorAll('fieldset').forEach((el,j)=>el.onclick=e=>{let b=e.target;if(b.tagName!=='BUTTON')return
+let ok=b.textContent===l.quiz[j][1];b.className=ok?'good':'bad';el.lastChild.textContent=ok?'Bravo ! '+l.quiz[j][4]:'Essaie encore. '+l.quiz[j][4]
+if(ok){done.add(i*2+j);progress();try{localStorage.feierabend1=JSON.stringify([...done])}catch{}}})
+}
+function shuffle(a){for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss')}
+function lex(){
+view.innerHTML='<h2>Mots et phrases utiles</h2><div class="row"><input type="search" aria-label="Recherche bilingue" placeholder="Chercher en allemand ou en français"><select aria-label="Thème"><option value="">Tous les thèmes</option>'+lessons.map((l,i)=>'<option value="'+i+'">'+l.title+'</option>').join('')+'</select></div><p id="total" role="status"></p><section></section>'
+function show(){let a=all.filter(x=>($('select').value===''||x.i==$('select').value)&&norm(x.de+' '+x.fr).includes(norm($('input').value.trim())))
+$('#total').textContent=a.length+' / '+all.length+' entrées'
+$('section').innerHTML=a.map((x,k)=>(a[k-1]?.i!==x.i?'<h3><a href="#cours-'+(x.i+1)+'">'+lessons[x.i].title+' ↗</a></h3>':'')+line([x.de,x.fr])).join('')||'Aucune correspondance. Essaie un autre mot.'}
+$('input').oninput=$('select').onchange=show;show()
+}
+function revision(){
+view.innerHTML='<h2>Révisions</h2><div class="row"><select id="level" aria-label="Niveau"><option value="">A2 et B1</option><option>A2</option><option>B1</option></select><select id="dir" aria-label="Sens"><option>Français → Allemand</option><option>Allemand → Français</option></select></div><div class="card" aria-live="polite"></div>'
+let deck,card=$('.card')
+function start(){deck=shuffle(all.filter(x=>!$('#level').value||tag(x.i)===$('#level').value)).slice(0,10);show()}
+function show(){let x=deck[0],de=$('#dir').selectedIndex
+if(!x){card.innerHTML='Série terminée ! <button>Nouvelle série</button>';card.querySelector('button').onclick=start;return}
+card.innerHTML='<small>'+lessons[x.i].title+' · Reste à revoir '+deck.length+'/10</small><h2 lang="'+(de?'de':'fr')+'">'+(de?x.de:x.fr)+'</h2><button id="flip">Voir la traduction</button><div hidden><p>'+play(x.de)+' <strong lang="'+(de?'fr':'de')+'">'+(de?x.fr:x.de)+'</strong></p><button id="again">À revoir</button> <button id="ok">Acquis</button></div>'
+$('#flip').onclick=()=>{$('#flip').hidden=true;card.lastChild.hidden=false}
+$('#again').onclick=()=>{deck.push(deck.shift());show()};$('#ok').onclick=()=>{deck.shift();show()}}
+$('#level').onchange=$('#dir').onchange=start;start()
+}
+function render(){let [page,n]=location.hash.slice(1).split('-');if(!['lexique','revision'].includes(page))page='cours'
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+if(page==='lexique')lex();else if(page==='revision')revision();else course(lessons[+n-1]?+n-1:0);scrollTo(0,0)}
+onhashchange=render;render()
+</script></html>
