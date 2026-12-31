@@ -6,7 +6,7 @@
 @media(max-width:670px){main{padding:24px 3%}.generation{gap:8px}.generation:first-child{flex-direction:column}.pair{max-width:100%;width:100%}.tree{padding:12px 2%}.fork{width:calc(50% + 4px)}.up{display:none}#r:before,#s:before{display:block;width:100%;font-size:12px;color:#80584a}#r:before{content:"Parents d’Auguste Camille"}#s:before{content:"Parents de Marguerite Adeline"}#r,#s{flex-wrap:wrap}.person{font-size:13px}.person b{font-size:16px}.generation:last-child .pair{display:block;max-width:50%}.generation:last-child .pair button.person{width:100%;border:1px solid #d6cec3;border-radius:6px}.generation:last-child .pair button+button{margin-top:6px}.generation:last-child{align-items:flex-start}nav{gap:14px;font-size:14px}header strong{font-size:16px}}
 #foyers .generation:last-child{flex-wrap:wrap}#foyers .generation:last-child button{flex:1 1 130px}
 @media(max-width:670px){#fp:before,#ap:before,#anc1:before,#anc2:before,#louis:before,#dard:before{display:block;width:100%;font-size:12px;color:#80584a}#fp:before{content:"Parents du François né en 1835"}#ap:before{content:"Parents de l’Apolline née en 1841"}#anc1:before{content:"Parents de Louis"}#anc2:before{content:"Parents de Marguerite"}#louis:before{content:"Parents de Nicolas Innocent"}#dard:before{content:"Parents de Marie Anne"}#fp,#ap,#anc1,#anc2,#louis,#dard{flex-wrap:wrap}}
-#fratrie{flex-wrap:wrap}#fratrie button{flex:1 1 124px}#jules{max-width:230px;margin:auto}.jump a{color:#830d19}#lille,#lorraine,#autres{scroll-margin:20px}
+#siblings,#fratrie{flex-wrap:wrap}#siblings button,#fratrie button{flex:1 1 124px}#jules{max-width:230px;margin:auto}.jump a{color:#830d19}#lille,#lorraine,#autres{scroll-margin:20px}
 @media(max-width:670px){#gis,#hen{flex-wrap:wrap}#gis:before,#hen:before{display:block;width:100%;font-size:12px;color:#80584a}#gis:before{content:"Parents d’Henri Jean Baptiste"}#hen:before{content:"Parents d’Henriette Victoire"}}
 @media(max-width:670px){#robertParents,#aliceParents{flex-wrap:wrap}#robertParents:before,#aliceParents:before{display:block;width:100%;font-size:12px;color:#80584a}#robertParents:before{content:"Parents de Robert · acte"}#aliceParents:before{content:"Parents d’Alice · Heredis"}#union1918+p+.tree .generation:nth-child(2){display:none}}</style></head>
 <body><header><div><strong>Blog de l’intranquilité</strong><a href="index.html">← Accueil</a></div></header>
@@ -58,10 +58,14 @@
 <div class="line"></div><div class="generation"><div class="pair" id="lucia" style="gap:12px;max-width:100%"></div></div></div>
 <h3>Deux dates pour une naissance</h3><p>Lucia naît le 23 décembre 1883. Le médecin déclare sa naissance le 25, date reprise dans les tables. La mention en marge de l’acte n° 6388 et le mariage de 1885 identifient les mêmes parents.</p>
 <button class="row" data-act="38">Consulter la naissance de Lucia et ses mentions marginales →</button>
+<h3>Les six enfants retrouvés du couple Gisdal–Gossart</h3>
+<div class="tree"><div class="generation"><div class="pair" id="sibparents"></div></div><div class="line"></div><div class="generation" id="siblings"></div></div>
+<p>La vue complète de janvier 1822 donne les trois prénoms d’Henri Jean Baptiste. Son mariage avec Henriette Victoire Hendront confirme sa naissance le 21 janvier à Lille.</p>
+<button class="row" data-act="18">Consulter la naissance d’Henri Jean Baptiste →</button>
 <h2 id="autres">Branches à rattacher</h2>
 <p>Chaque foyer regroupe les parents et les enfants cités dans les actes. Un même nom de famille ne suffit pas à relier deux foyers.</p>
 <div id="foyers"></div><button class="row" data-act="41">Mariage Lecocq × Goudement · 1848</button><button class="row" data-act="43">Les trois mariages de Marie Catherine Joseph Goudement</button><button class="row" data-act="45">Mariage Gisdal × Pilot · 1833</button>
-<details><summary>Lille · Autres naissances chez Henri Joseph Gisdal et Charlotte Gossart</summary><p>Les deux filles nées en 1814 et 1816 ont les mêmes parents qu’Henri Jean Baptiste. L’extrait de 1822 pourrait être celui de ce dernier. Les prénoms manquent sur la vue.</p><div id="siblings"></div></details>
+
 <h2>À rechercher</h2><p>À Gondreville, la naissance d’Alice en juillet 1895 ou le mariage du 13 juillet 1918 permettraient de confirmer ses parents. À Lille, la suite du mariage de 1885 permettrait de retrouver les parents de Marie Rosalie Sophie Luchez. En Lorraine, la naissance de Louis Nicolas vers 1775 et le premier mariage de Marguerite permettraient de vérifier les noms de leurs parents et la graphie du nom de la mariée. Pour poursuivre la descendance, la marge de l’acte d’Adrien indique un mariage le 28 décembre 1926 en Moselle.</p>
 </section>
 <section hidden><h2>Répertoire</h2><label>Rechercher une personne<input id="search" type="search" placeholder="Nom ou prénom"></label><div id="people"></div></section>
@@ -241,7 +245,7 @@ const P=[
   "Henri Joseph",
   "Gisdal",
   "Lille",
-  "Père d’Henri Jean Baptiste. Le mariage de 1842 confirme la graphie Gisdal et le rapprochement avec les parents des enfants nés en 1814 et 1816."
+  "Six actes de naissance de 1814 à 1826 le citent avec Charlotte Joseph Gossart. Il est présent au mariage de leur fils Henri Jean Baptiste en 1842."
  ],
  [
   "Charlotte Joseph",
@@ -253,53 +257,48 @@ const P=[
   "Henriette Adolphine",
   "Gisdal",
   "née en 1814",
-  "Née à Lille à midi. La lecture du second prénom est à confirmer."
+  "Née à midi à Lille. La déclaration du 7 avril semble indiquer « aujourd’hui »."
  ],
  [
   "Charlotte Victoire",
   "Gisdal",
   "née en 1816",
-  "Née à Lille à cinq heures et demie du matin."
+  "Née à Lille le 17 juin à 5 h 30."
  ],
- [
-  "Enfant de janvier",
-  "Gisdal",
-  "1822 · à vérifier",
-  "La vue est tronquée avant les prénoms. Le rapprochement avec Henri Jean Baptiste, dont le mariage situe la naissance en janvier 1822, est probable. Cette entrée reste séparée pour éviter une identification prématurée."
- ],
+ null,
  [
   "Jean Baptiste Joseph",
-  "Gisdal ?",
+  "Gisdal",
   "Lille",
-  "Père de Hyacinthe Catherine."
+  "Père de Hyacinthe Catherine et de Désiré Victor, né à Lille comme son épouse."
  ],
  [
   "Catherine Marie Joseph",
-  "Delmotte ?",
+  "Delmette ?",
   "Lille",
-  "Mère de Hyacinthe Catherine. Lecture provisoire."
+  "Mère de Hyacinthe Catherine et de Désiré Victor. Le patronyme semble écrit Delmette ou Desmette."
  ],
  [
   "Hyacinthe Catherine",
-  "Gisdal ?",
+  "Gisdal",
   "née en 1822",
   "Née la veille de la déclaration du 24 juin."
  ],
  [
   "Alexandre Benjamin Joseph",
-  "Gisdal ?",
+  "Gisdal",
   "Lille",
-  "Père de Louis Adolphe. Son prénom rappelle celui du témoin de 1814, mais les âges ne concordent pas clairement."
+  "Père de Louis Adolphe et d’Henri Constant. Son identité avec l’oncle Alexandre cité en 1814 reste à vérifier."
  ],
  [
   "Victoire Joseph",
   "Delem…",
   "Lille",
-  "Mère de Louis Adolphe. Nom à compléter."
+  "Mère de Louis Adolphe et d’Henri Constant. Le patronyme reste difficile à lire dans les deux actes."
  ],
  [
   "Louis Adolphe",
-  "Gisdal ?",
+  "Gisdal",
   "né en 1816",
   "Louis et Aimable figurent comme oncle et grand-oncle paternels."
  ],
@@ -398,8 +397,8 @@ const P=[
  [
   "Henri Jean Baptiste",
   "Gisdal",
-  "né en 1822",
-  "Garçon de magasin lors de son mariage en janvier 1842. Son père Henri Joseph est présent. Il est ensuite cité comme époux d’Henriette Victoire et père de Pierre Désiré Joseph."
+  "né le 21 janvier 1822",
+  "Né à Lille à 16 h. La date de janvier concorde avec le mariage de 1842. Le fichier familial indique le 22 février 1822. Garçon de magasin lors de son mariage en janvier 1842. Son père Henri Joseph est présent. Il est ensuite cité comme époux d’Henriette Victoire et père de Pierre Désiré Joseph."
  ],
  [
   "Henriette Victoire",
@@ -586,6 +585,54 @@ const P=[
   "Domisse",
   "source familiale",
   "Mère de Marie Rosalie Sophie selon le fichier familial. La filiation reste à vérifier dans le registre."
+ ],
+ [
+  "Joséphine Victoire",
+  "Gisdal",
+  "née en 1818",
+  "Née à Lille le 18 octobre à cinq heures du matin."
+ ],
+ [
+  "Charlotte Aimée",
+  "Gisdal",
+  "née en 1824",
+  "Née à Lille le 5 mai à dix heures du matin. Un fragment de mariage semble reprendre cette date et les noms de ses parents."
+ ],
+ [
+  "Victor Séraphin",
+  "Gisdal",
+  "né en 1826",
+  "Né à Lille le 3 mai à six heures du matin. Son père est garçon de magasin."
+ ],
+ [
+  "Désiré Victor",
+  "Gisdal",
+  "né en 1825",
+  "Né le 5 novembre à Lille à trois heures du matin. Le registre place Désiré avant Victor."
+ ],
+ [
+  "Henri Constant",
+  "Gisdal",
+  "né en 1822",
+  "Né à Lille la veille de la déclaration. Le mois semble être août."
+ ],
+ [
+  "Victor Adolphe",
+  "Gisdal",
+  "Lille · 1837",
+  "Garçon de magasin, âgé de 21 ans lors de la déclaration de Julien Désiré. Sa propre filiation reste à établir."
+ ],
+ [
+  "Marie Rose",
+  "Nom à vérifier",
+  "Lille · 1837",
+  "Couturière, mère de Julien Désiré. La fin de son nom est difficile à lire sur cette vue."
+ ],
+ [
+  "Julien Désiré",
+  "Gisdal",
+  "né en 1837",
+  "Son père le reconnaît à la naissance. Une mention en marge signale sa légitimation par le mariage de ses parents."
  ]
 ]
 const A=[
@@ -753,7 +800,7 @@ const A=[
  [
   "7 avril 1814 · Lille",
   "Naissance d’Henriette Adolphine",
-  "L’acte cite un oncle paternel, Alexandre, et le grand-père maternel. Le mariage de 1842 confirme la lecture du patronyme Gisdal dans cette famille.",
+  "Le 7 avril, le père déclare une naissance à midi. Alexandre Gisdal est cité comme oncle paternel et Joachim Joseph Gossart comme grand-père maternel.",
   [
    28,
    29,
@@ -781,13 +828,13 @@ const A=[
   ]
  ],
  [
-  "Janvier 1822 · Lille",
-  "Naissance Gisdal · extrait incomplet",
-  "La vue s’arrête avant les prénoms. La lecture antérieure du sexe de l’enfant est incertaine. Comparer le registre complet au mariage Gisdal–Hendront de 1842 avant de conclure.",
+  "21 janvier 1822 · Lille",
+  "Naissance d’Henri Jean Baptiste Gisdal",
+  "La vue complète donne les trois prénoms. Le père déclare le 22 janvier que son fils est né la veille à quatre heures de relevée. Le mariage avec Henriette Victoire Hendront confirme la date et les parents.",
   [
    28,
    29,
-   32
+   56
   ]
  ],
  [
@@ -1094,9 +1141,13 @@ const A=[
  ],
  [
   "Date à vérifier · Lille",
-  "Mariage Gisdal · extrait à identifier",
-  "La mariée semble être Charlotte Aimée Gisdal, née en mai 1821. Les noms des parents semblent être Henri Joseph Gisdal et Charlotte Joseph Gossart. Il manque le début pour identifier le conjoint et confirmer la lecture.",
-  []
+  "Mariage probable de Charlotte Aimée Gisdal",
+  "Le fragment semble citer le 5 mai 1824 et les parents Henri Joseph Gisdal et Charlotte Joseph Gossart. Il manque le début pour confirmer cette identification et connaître le conjoint.",
+  [
+   89,
+   28,
+   29
+  ]
  ],
  [
   "Table · 1823 à 1832",
@@ -1124,13 +1175,73 @@ const A=[
    86,
    87
   ]
+ ],
+ [
+  "18 octobre 1818 · Lille",
+  "Naissance de Joséphine Victoire",
+  "Le 20 octobre à neuf heures, Henri Joseph déclare que sa fille est née avant-hier à cinq heures du matin. Les deux vues reproduisent le même acte.",
+  [
+   28,
+   29,
+   88
+  ]
+ ],
+ [
+  "5 mai 1824 · Lille",
+  "Naissance de Charlotte Aimée",
+  "La déclaration du 6 mai situe la naissance la veille à dix heures du matin. Les parents, tous deux nés à Lille, sont dits âgés de 38 ans.",
+  [
+   28,
+   29,
+   89
+  ]
+ ],
+ [
+  "3 mai 1826 · Lille",
+  "Naissance de Victor Séraphin",
+  "Le père déclare la naissance le jour même. Les deux prénoms et les noms des parents permettent de distinguer cet enfant de Désiré Victor, né en novembre 1825.",
+  [
+   28,
+   29,
+   90
+  ]
+ ],
+ [
+  "5 novembre 1825 · Lille",
+  "Naissance de Désiré Victor",
+  "Jean Baptiste Joseph, 39 ans, déclare son fils le jour même. Catherine Marie Joseph, son épouse, est âgée de 41 ans.",
+  [
+   33,
+   34,
+   91
+  ]
+ ],
+ [
+  "18 août 1822 ? · Lille",
+  "Naissance d’Henri Constant",
+  "Alexandre Benjamin Joseph déclare une naissance la veille. Le jour de déclaration semble être le 19 août. Le mois reste à confirmer sur le registre.",
+  [
+   36,
+   37,
+   92
+  ]
+ ],
+ [
+  "11 février 1837 ? · Lille",
+  "Naissance de Julien Désiré",
+  "La déclaration semble datée du 13 février et situe la naissance avant-hier à neuf heures du soir. La marge mentionne le mariage des parents. Sa date reste à vérifier.",
+  [
+   93,
+   94,
+   95
+  ]
  ]
 ]
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],name=i=>P[i].slice(0,2).join(' '),person=i=>'<button class="person" data-person="'+i+'">'+P[i][0]+'<b>'+P[i][1]+'</b><small>'+P[i][2]+'</small></button>',row=(a,i)=>'<button class="row" data-act="'+i+'"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></button>'
-for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11],gis:[28,29],hen:[58,59],gh:[56,57],gl:[60,61],lucia:[62,73],ra:[73,74],robertParents:[60,61],aliceParents:[11,6]}))$('#'+id).innerHTML=ids.map(person).join('')
-$('#siblings').innerHTML=[15,16,18].map(i=>row(A[i],i)).join('')
+for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11],sibparents:[28,29],gis:[28,29],hen:[58,59],gh:[56,57],gl:[60,61],lucia:[62,73],ra:[73,74],robertParents:[60,61],aliceParents:[11,6]}))$('#'+id).innerHTML=ids.map(person).join('')
+$('#siblings').innerHTML=[30,31,88,56,89,90].map(person).join('')
 for(const [title,parents,children] of [
-['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · 1846',[25,26],[27]],['Lille · Famille Pilot',[80,81],[79]],['Lille · Marié de 1833',[83,84],[82]],['Lille · Famille Goudement',[75,76],[69]],['Lille · Duvinage et Michel',[66,67],[65]],['Lille · Parents d’Antoine Lecocq',[71,72],[68]],['Lille · Septembre 1816',[36,37],[38]],['Lille · Juin 1822',[33,34],[35]]]){
+['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · 1846',[25,26],[27]],['Lille · Famille Pilot',[80,81],[79]],['Lille · Marié de 1833',[83,84],[82]],['Lille · Famille Goudement',[75,76],[69]],['Lille · Duvinage et Michel',[66,67],[65]],['Lille · Parents d’Antoine Lecocq',[71,72],[68]],['Lille · Enfants d’Alexandre Benjamin Joseph',[36,37],[38,92]],['Lille · Enfants de Jean Baptiste Joseph',[33,34],[35,91]],['Lille · Parents de Julien Désiré',[93,94],[95]]]){
 $('#foyers').innerHTML+='<details><summary>'+title+'</summary><div class="tree"><div class="generation"><div class="pair">'+parents.map(person).join('')+'</div></div><div class="line"></div><small>Enfant'+(children.length>1?'s':'')+'</small><div class="generation">'+children.map(person).join('')+'</div></div></details>'
 }
 if(['#union1918','#lille','#lorraine','#autres'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView())
@@ -1138,14 +1249,14 @@ all('nav button').forEach((el,i)=>el.onclick=()=>{all('section').forEach((s,j)=>
 const norm=s=>s.replace(/Sylvain/ig,"Silvain").normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 $('#search').oninput=()=>$('#people').innerHTML=P.map((p,i)=>p && norm(name(i)+(i===62?" Gisdal":"")).includes(norm($('#search').value))?'<button class="row" data-person="'+i+'">'+name(i)+' · '+p[2]+'</button>':'').join('')||'Aucune fiche trouvée.'
 $('#search').oninput()
-const north=[42,43,44,45,46,47,48,35,36,37,38,39,40,41,15,16,17,18,19]
+const north=[51,52,53,54,55,56,42,43,44,45,46,47,48,35,36,37,38,39,40,41,15,16,17,18,19]
 $('#acts').innerHTML='<h3>Fichier familial</h3>'+row(A[49],49)+row(A[50],50)+'<h3>Lille et le Nord</h3>'+north.map(i=>row(A[i],i)).join('')+'<h3>Lorraine</h3>'+A.map((a,i)=>i===8||i>=49||north.includes(i)?'':row(a,i)).join('')+row(A[8],8)
 // Preserve all previous archive IDs, including manually attached personal records.
 const aid=i=>i<9?i:1000+i,pid=i=>i<11?9+i:10000+i
 const targets=[]
 A.forEach((a,i)=>targets[aid(i)]=a[1])
 P.forEach((p,i)=>{if(p)targets[pid(i)]=name(i)+' · '+p[2]})
-const oldIds={10016:10017,10043:10012,10046:10013}
+const oldIds={10032:10056,10016:10017,10043:10012,10046:10013}
 const canonical=id=>oldIds[id]??id
 targets.forEach((v,i)=>$('#target').add(new Option(v,i)))
 document.addEventListener('click',e=>{
