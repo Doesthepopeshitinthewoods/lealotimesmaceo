@@ -6,75 +6,598 @@
 header{background:#8b0000;color:white}nav,main{width:min(1100px,91%);margin:auto}nav{display:flex;justify-content:space-between;padding:15px 0}a{color:inherit;text-underline-offset:4px}
 h1,h2,h3{font-family:Merriweather,Georgia,serif;line-height:1.08;margin:0}h1{font-size:clamp(38px,6.6vw,82px);letter-spacing:-.04em;margin:8px 0 16px}
 main{padding:40px 0}small,nav b{font-weight:bold;letter-spacing:.13em;text-transform:uppercase;font-size:12px}
-p{margin:10px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
-article{background:#fffef9;border:1px solid #dedacc;border-radius:14px;padding:23px}
-h2{font-size:34px;margin:32px 0 16px}h3{font-size:26px;margin:8px 0 16px}
-article small{color:#934020}.foods{border-top:1px solid #dbdacf;padding-top:12px;font-size:15px}
-:is(#star,.special) article{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;background:#114b3e;color:#fffbed;padding:clamp(22px,4vw,48px);border:none;align-items:center;position:relative;overflow:hidden}
-:is(#star,.special) article:before{content:"";position:absolute;top:-65px;right:-65px;border:18px double #f5ad45;border-radius:50%;width:100px;height:100px}
-:is(#star,.special) small,:is(#star,.special) h3,:is(#star,.special) b{color:#ffca76}:is(#star,.special) h3{font-size:clamp(34px,4vw,54px)}:is(#star,.special){margin:26px 0}ol{padding-left:20px;margin-bottom:0}li{margin:7px 0}li::marker{font-weight:bold;color:#ffca76}
-form{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}button,input{border-radius:24px;padding:10px 15px;border:1px solid #aeb8ac;background:white;font:inherit;color:inherit;max-width:100%}button{cursor:pointer}button[aria-pressed=true],button:hover{background:#114b3e;color:white}input{flex:1;min-width:min(100%,218px)}footer{margin-top:42px;border-top:1px solid #bbb;padding:20px 0;font-size:14px}
-@media(max-width:740px){:is(#star,.special) article{display:block}:is(#star,.special) article div+div{margin-top:20px}button{font-size:14px;padding:9px 12px}main{padding-top:25px}}
+p{margin:10px 0}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr));gap:22px}
+h2{font-size:34px;margin:32px 0 16px}
+button,input,.tab{border-radius:24px;padding:10px 15px;border:1px solid #aeb8ac;background:white;font:inherit;color:inherit;max-width:100%}
+button,.tab{cursor:pointer}button[aria-pressed=true],button:hover,.tab[aria-current],.tab:hover{background:#114b3e;color:white}
+.tabs,form{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.tab{text-decoration:none;font-weight:bold}
+input{flex:1;min-width:min(100%,218px)}
+.card{display:flex;flex-direction:column;border:1px solid #dedacc;text-align:left;background:#fffef9;border-radius:16px;overflow:hidden;padding:0;width:100%;height:100%}
+.card img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.copy{display:flex;flex:1;flex-direction:column;padding:20px;gap:9px}
+.name{font:bold 26px/1.1 Georgia,serif}.meta{font-size:14px}.more{margin-top:auto;padding-top:9px;font-weight:bold}
+small{color:#934020}.card:hover small,.hero small{color:#ffca76}
+.hero{background:#114b3e;color:white;display:grid;grid-template-columns:40% 1fr;align-items:center;border:none}
+.hero img{height:100%;max-height:380px;aspect-ratio:1.2}.hero .copy{padding:clamp(22px,3vw,42px);gap:14px}
+.hero .name{font-size:clamp(30px,4vw,48px);color:#ffca76}
+dialog{background:#fffaf0;color:inherit;padding:0;border:none;border-radius:18px;width:min(670px,94%);max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#092622bb}body:has(dialog[open]){overflow:hidden}
+dialog img{width:100%;height:clamp(180px,32vh,320px);object-fit:cover;display:block}
+dialog h2{margin:8px 0}dialog h3{margin:22px 0 8px;font-size:23px}
+.close{position:sticky;top:10px;float:right;margin:10px 10px -65px 0;background:#fff;box-shadow:0 2px 9px #0003}
+.detail{padding:clamp(18px,4vw,34px)}
+ol,ul{padding-left:22px}li{margin:6px 0}li::marker{font-weight:bold;color:#934020}
+footer{margin-top:42px;border-top:1px solid #bbb;padding:20px 0;font-size:14px}
+@media(max-width:740px){.hero{display:flex}.hero img{aspect-ratio:1.5;height:auto}button:not(.card),.tab{font-size:14px;padding:9px 12px}main{padding-top:25px}}
 </style></head>
 <body><header><nav><a href="index.html">← Accueil</a><b lang="pt-BR">País Tropical</b></nav></header>
 <main><small>Brésil · Carnet de cuisine</small><h1 lang="pt-BR">Cozinha brasileira</h1>
-<p>Du marché de Belém aux braises du Rio Grande do Sul, découvrez 26 spécialités des cinq régions du Brésil.</p>
-<div id="star"></div>
+<div class="tabs" lang="pt-BR"><a href="#cozinha" class="tab">Cozinha brasileira</a><a href="#sobremesas" class="tab">Sobremesas</a></div>
+<p id="intro"></p><div id="star"></div>
 <form role="search" onsubmit="return false"><input type="search" placeholder="Plat, lieu ou ingrédient…" aria-label="Plat, lieu ou ingrédient"></form>
 <div role="status"></div><div id="list"></div>
-<footer>Les ingrédients décrivent une version courante de chaque plat. Les recettes varient selon les familles et les localités.
+<dialog aria-labelledby="titre"><button class="close" autofocus>Fermer ×</button><div id="recipe"></div></dialog>
+<footer>Les images sont des illustrations générées par IA. Les recettes sont des adaptations maison. Les ingrédients décrivent une version courante de chaque plat. Les recettes varient selon les familles et les localités.
 <p>Pour aller plus loin en portugais · <a href="https://www.bertioga.sp.gov.br/camarao-na-moranga">La fête de Bertioga</a> · <a href="https://www.receitasnestle.com.br/receitas/receita-camarao-moranga">La recette au four</a> · <a href="https://madeinbrasilis.com.br/brasil-de-a-a-z/comidas-tipicas">Les spécialités par État</a></p></footer></main>
 <script>
-const rows=`Norte|Pará|Tacacá|Tucupi (jus de manioc préparé), fécule de manioc, jambu, crevettes séchées, piment|On boit ce bouillon chaud dans une calebasse. Les feuilles de jambu provoquent un léger picotement sur la langue.
-Norte|Pará|Pato no tucupi|Canard rôti, tucupi, jambu, ail, chicorée amazonienne|À Belém, le canard finit de cuire dans le bouillon acidulé. Il figure au repas du Círio de Nazaré en octobre.
-Norte|Amazonas|Tambaqui assado|Poisson tambaqui, citron vert, ail, sel, farine de manioc|Sur les braises, les côtes charnues de ce poisson d’eau douce dorent sous une peau épaisse. On les sert avec de la farine de manioc grillée.
-Norte|Amazonas|X-caboquinho|Pain, tucumã, fromage coalho, banane plantain, beurre|À Manaus, ce sandwich du petit déjeuner doit sa couleur orange à la pulpe du tucumã, un fruit de palmier découpé en fines lamelles.
-Norte|Pará|Açaí com peixe|Pulpe d’açaí, poisson frit, farine de manioc ou de tapioca|À Belém, l’açaí se mange aussi sans sucre. On mélange la farine à la pulpe épaisse et on alterne avec des bouchées de poisson croustillant.
-Nordeste|Bahia|Acarajé|Haricots à œil noir, oignon, huile de palme rouge (dendê), crevettes séchées, vatapá|Les baianas de Salvador fendent le beignet encore chaud pour le garnir. Sa croûte rousse cache une mie légère de haricots battus.
-Nordeste|Bahia|Moqueca baiana|Poisson, lait de coco, dendê, tomate, poivron, oignon, coriandre|Les tranches de poisson mijotent avec les légumes. Le lait de coco et le dendê donnent au jus sa couleur orangée.
-Nordeste|Ceará|Baião de dois|Riz, haricots de type feijão-de-corda, fromage coalho, beurre clarifié, coriandre|Le riz absorbe le bouillon des haricots. À Fortaleza, on le retrouve souvent à côté de la carne de sol, une viande de bœuf légèrement salée.
-Nordeste|Pernambuco|Bolo de rolo|Farine de blé, beurre, sucre, œufs, pâte de goyave|On cuit de très fines feuilles de gâteau avant de les rouler successivement autour de la goyave. Une tranche révèle des dizaines de spirales serrées.
-Nordeste|Maranhão|Arroz de cuxá|Riz, feuilles de roselle (vinagreira), sésame, crevettes séchées, farine de manioc|Les feuilles de roselle apportent une pointe d’acidité à ce riz vert de São Luís, souvent servi avec du poisson frit.
-Nordeste|Bahia|Bobó de camarão|Crevettes, manioc, lait de coco, dendê, tomate, oignon, coriandre|La purée de manioc lie la sauce et lui donne une consistance veloutée. Les crevettes restent entières.
-Centro-Oeste|Goiás|Arroz com pequi|Riz, fruit du pequi, ail, oignon, huile, sel|Le pequi parfume le riz et le colore en jaune. On racle délicatement la pulpe avec les dents sans croquer le noyau épineux.
-Centro-Oeste|Goiás|Empadão goiano|Farine de blé, matière grasse, poulet, saucisse, fromage, olives, cœurs de palmier|Sous une pâte friable, cette tourte réunit plusieurs viandes. Certaines familles y ajoutent du guariroba, un cœur de palmier amer.
-Centro-Oeste|Mato Grosso do Sul|Sopa paraguaia|Semoule de maïs, lait, œufs, fromage, oignons|Malgré son nom, cette spécialité venue du Paraguay se découpe en carrés. Les oignons fondants gardent le gâteau de maïs moelleux.
-Centro-Oeste|Mato Grosso|Mojica de pintado|Poisson pintado, manioc, ail, citron vert, coriandre, ciboule|Dans ce ragoût de Cuiabá, les morceaux de manioc se défont à la cuisson et épaississent le bouillon autour des cubes de poisson.
-Centro-Oeste|Pantanal|Caldo de piranha|Poisson piranha, tomate, oignon, ail, piment, herbes fraîches|On filtre la chair cuite pour retirer les nombreuses arêtes avant de servir le bouillon relevé dans de petites tasses.
-Sudeste|Bertioga · São Paulo|Camarão na moranga|Courge moranga (citrouille), crevettes, requeijão (fromage crémeux), crème, tomates, ail, oignon, huile d’olive, sel, poivre|À Bertioga, sur le littoral de São Paulo, on apporte la courge entière à table. En servant les crevettes sur du riz blanc, on détache à la cuillère un peu de chair rôtie pour la mêler à la sauce.
-Sudeste|Rio de Janeiro|Feijoada carioca|Haricots noirs, bœuf séché, côtes de porc, saucisses fumées, ail, laurier|À Rio, la marmite s’accompagne de riz, de chou émincé, de quartiers d’orange et de farofa, de la farine de manioc grillée dans une matière grasse.
-Sudeste|Minas Gerais|Pão de queijo|Fécule de manioc (polvilho), fromage du Minas, lait, huile, œufs|Le polvilho donne à ces petits pains une enveloppe fine et un cœur élastique. On les mange chauds avec un café.
-Sudeste|Espírito Santo|Moqueca capixaba|Poisson, tomate, oignon, coriandre, ail, huile au roucou, citron vert|Dans la panela de barro, une marmite en terre cuite, le roucou colore le bouillon. La version capixaba se prépare traditionnellement sans lait de coco ni dendê.
-Sudeste|Minas Gerais|Feijão tropeiro|Haricots, farine de manioc, lard, saucisse, œufs, ail, chou|Les haricots égouttés sont sautés avec la charcuterie. La farine absorbe le jus et laisse les grains bien séparés.
-Sul|Paraná|Barreado|Bœuf, lard, oignon, ail, cumin, laurier, farine de manioc|Sur le littoral du Paraná, on scelle le couvercle avec une pâte de farine et d’eau. Après des heures de cuisson, la viande s’effiloche. On la sert avec de la banane.
-Sul|Rio Grande do Sul|Arroz de carreteiro|Riz, charque (bœuf salé et séché), oignon, ail, matière grasse|Les charretiers transportaient facilement la viande séchée. Une fois dessalée et revenue, elle parfume le riz qui cuit dans la même marmite.
-Sul|Rio Grande do Sul|Churrasco gaúcho|Bœuf, notamment côte ou picanha, gros sel|Les grandes pièces cuisent lentement à la chaleur des braises. On découpe la viande directement sur la broche au fil du repas.
-Sul|Santa Catarina|Sequência de camarão|Crevettes, ail, huile, farine de blé, citron vert, riz|À Florianópolis, les crevettes arrivent en plusieurs services, par exemple à l’ail, panées puis en sauce. Les accompagnements varient selon la maison.
-Sul|Serra Gaúcha|Sagu de vinho|Perles de tapioca, vin rouge, sucre, cannelle, clous de girofle|Les petites perles de manioc deviennent translucides en absorbant le vin épicé. Une crème à la vanille accompagne souvent ce dessert.`.split('\n').map(line=>line.split('|'));
-const regions=[...new Set(rows.map(r=>r[0]))], all='Tout le Brésil';
-const form=document.querySelector('form'), input=form.querySelector('input'), star=document.querySelector('#star'), list=document.querySelector('#list');
-let selected=all;
-function card([region,place,name,foods,story],featured=false){
-const recipe=featured?'<div><b>La cuisson dans la courge</b><ol><li>Découper un chapeau, retirer les graines et huiler la chair. Envelopper la courge dans du papier aluminium et la faire rôtir à 180 °C environ une heure, jusqu’à ce qu’elle soit tendre.</li><li>Saisir les crevettes et les réserver. Faire revenir l’oignon, l’ail et les tomates, puis ajouter la crème et les crevettes.</li><li>Tapisser la courge de requeijão, la remplir de sauce et la remettre au four pour gratiner.</li></ol></div>':'';
-return '<article><div><small>'+place+(featured?' · '+region:'')+'</small><h3 lang="pt-BR">'+name+'</h3><p>'+story+'</p><p class="foods"><b>Ingrédients</b> · '+foods+'</p></div>'+recipe+'</article>';
-}
+const dishes=[
+ {
+  "i": 0,
+  "region": "Norte",
+  "place": "Pará",
+  "name": "Tacacá",
+  "foods": "Tucupi (jus de manioc préparé), fécule de manioc, jambu, crevettes séchées, piment",
+  "story": "On boit ce bouillon chaud dans une calebasse. Les feuilles de jambu provoquent un léger picotement sur la langue.",
+  "time": "4 bols · 30 min",
+  "ingredients": "1 l de tucupi prêt à consommer, 60 g de fécule de manioc, 1 bouquet de jambu, 100 g de crevettes séchées, 1 piment",
+  "steps": [
+   "Rincer les crevettes et les laisser tremper 15 min. Cuire le jambu 5 min à l’eau bouillante puis égoutter.",
+   "Chauffer le tucupi avec le piment et les crevettes 10 min. Utiliser uniquement du tucupi déjà traité et prêt à consommer, jamais du jus cru de manioc.",
+   "Délayer la fécule dans 400 ml d’eau froide et remuer sur feu doux jusqu’à obtenir un gel translucide. Répartir dans les bols, ajouter les feuilles et verser le bouillon."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 1,
+  "region": "Norte",
+  "place": "Pará",
+  "name": "Pato no tucupi",
+  "foods": "Canard rôti, tucupi, jambu, ail, chicorée amazonienne",
+  "story": "À Belém, le canard finit de cuire dans le bouillon acidulé. Il figure au repas du Círio de Nazaré en octobre.",
+  "time": "4 personnes · 1 h 40",
+  "ingredients": "4 cuisses de canard, 1 l de tucupi prêt à consommer, 1 bouquet de jambu, 3 gousses d’ail, 4 feuilles de chicorée amazonienne",
+  "steps": [
+   "Frotter les cuisses avec l’ail écrasé et du sel. Rôtir environ 1 h à 190 °C, peau au-dessus.",
+   "Faire frémir le tucupi déjà traité avec la chicorée. Y plonger le canard sans la graisse du plat.",
+   "Laisser mijoter 25 min, jusqu’à cuisson complète. Ajouter le jambu pour les 5 dernières minutes et servir avec du riz."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 2,
+  "region": "Norte",
+  "place": "Amazonas",
+  "name": "Tambaqui assado",
+  "foods": "Poisson tambaqui, citron vert, ail, sel, farine de manioc",
+  "story": "Sur les braises, les côtes charnues de ce poisson d’eau douce dorent sous une peau épaisse. On les sert avec de la farine de manioc grillée.",
+  "time": "4 personnes · 40 min",
+  "ingredients": "1 kg de côtes de tambaqui, 2 citrons verts, 2 gousses d’ail, 100 g de farine de manioc grillée",
+  "steps": [
+   "Écraser l’ail avec du sel et le jus d’un citron. Badigeonner le poisson et laisser reposer 10 min au frais.",
+   "Griller sur une grille huilée à chaleur moyenne, peau en dessous, 12 à 15 min. Retourner et poursuivre 5 à 10 min selon l’épaisseur.",
+   "Quand la chair est opaque et se détache, servir avec la farine grillée et les quartiers du second citron."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 3,
+  "region": "Norte",
+  "place": "Amazonas",
+  "name": "X-caboquinho",
+  "foods": "Pain, tucumã, fromage coalho, banane plantain, beurre",
+  "story": "À Manaus, ce sandwich du petit déjeuner doit sa couleur orange à la pulpe du tucumã, un fruit de palmier découpé en fines lamelles.",
+  "time": "2 sandwichs · 15 min",
+  "ingredients": "2 petits pains, 80 g de pulpe de tucumã en lamelles, 100 g de fromage coalho, 1 banane plantain mûre, 15 g de beurre",
+  "steps": [
+   "Couper la banane en longueur et dorer les tranches au beurre 3 min par face.",
+   "Faire griller le fromage dans la même poêle. Ouvrir les pains et toaster la mie.",
+   "Superposer fromage, banane et tucumã dans les pains. Presser légèrement et servir chaud."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 4,
+  "region": "Norte",
+  "place": "Pará",
+  "name": "Açaí com peixe",
+  "foods": "Pulpe d’açaí, poisson frit, farine de manioc ou de tapioca",
+  "story": "À Belém, l’açaí se mange aussi sans sucre. On mélange la farine à la pulpe épaisse et on alterne avec des bouchées de poisson croustillant.",
+  "time": "4 personnes · 25 min",
+  "ingredients": "600 g de pulpe d’açaí pasteurisée non sucrée, 4 filets de poisson de 150 g, 1 citron vert, 120 g de farine de manioc grillée, 4 c. à soupe d’huile",
+  "steps": [
+   "Décongeler la pulpe au réfrigérateur au préalable. La fouetter avec un filet d’eau fraîche pour la rendre souple.",
+   "Saler les filets, les citronner et les sécher. Les faire frire dans l’huile chaude environ 4 min par face, jusqu’à cuisson à cœur.",
+   "Servir l’açaí dans des bols individuels avec la farine à saupoudrer et le poisson à part."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 5,
+  "region": "Nordeste",
+  "place": "Bahia",
+  "name": "Acarajé",
+  "foods": "Haricots à œil noir, oignon, huile de palme rouge (dendê), crevettes séchées, vatapá",
+  "story": "Les baianas de Salvador fendent le beignet encore chaud pour le garnir. Sa croûte rousse cache une mie légère de haricots battus.",
+  "time": "12 beignets · 50 min + 8 h de trempage",
+  "ingredients": "300 g de haricots à œil noir secs décortiqués, 1 oignon, 500 ml de dendê, 180 g de vatapá préparé, 60 g de crevettes séchées cuites dessalées",
+  "steps": [
+   "Faire tremper les haricots 8 h au frais. Bien égoutter et mixer avec l’oignon et une pincée de sel.",
+   "Battre la pâte 8 min pour l’aérer. Former de petites quenelles à deux cuillères.",
+   "Frire par petites quantités à 170 °C en retournant, environ 7 min, jusqu’à cuisson complète du centre. Égoutter, fendre et garnir de vatapá et de crevettes."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 6,
+  "region": "Nordeste",
+  "place": "Bahia",
+  "name": "Moqueca baiana",
+  "foods": "Poisson, lait de coco, dendê, tomate, poivron, oignon, coriandre",
+  "story": "Les tranches de poisson mijotent avec les légumes. Le lait de coco et le dendê donnent au jus sa couleur orangée.",
+  "time": "4 personnes · 35 min",
+  "ingredients": "700 g de poisson blanc ferme, 300 ml de lait de coco, 2 c. à soupe de dendê, 3 tomates, 1 poivron, 1 oignon, ½ bouquet de coriandre, 1 citron vert",
+  "steps": [
+   "Saler et citronner le poisson. Couper les légumes en rondelles fines.",
+   "Dans une cocotte, alterner légumes, poisson et légumes. Verser le lait de coco et couvrir.",
+   "Cuire à petit frémissement 15 à 20 min sans remuer les morceaux. Verser le dendê, laisser encore 3 min et parsemer de coriandre."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 7,
+  "region": "Nordeste",
+  "place": "Ceará",
+  "name": "Baião de dois",
+  "foods": "Riz, haricots de type feijão-de-corda, fromage coalho, beurre clarifié, coriandre",
+  "story": "Le riz absorbe le bouillon des haricots. À Fortaleza, on le retrouve souvent à côté de la carne de sol, une viande de bœuf légèrement salée.",
+  "time": "4 personnes · 30 min",
+  "ingredients": "250 g de riz, 300 g de feijão-de-corda cuits, 500 ml de leur bouillon, 150 g de coalho, 2 c. à soupe de beurre clarifié, ½ bouquet de coriandre",
+  "steps": [
+   "Dorer les cubes de fromage dans une cuillerée de beurre et réserver.",
+   "Nacrer le riz dans le reste du beurre. Ajouter le bouillon chaud, couvrir et cuire à feu doux 12 min.",
+   "Incorporer les haricots et poursuivre 5 min. Laisser gonfler hors du feu puis ajouter fromage et coriandre."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 8,
+  "region": "Nordeste",
+  "place": "Pernambuco",
+  "name": "Bolo de rolo",
+  "foods": "Farine de blé, beurre, sucre, œufs, pâte de goyave",
+  "story": "On cuit de très fines feuilles de gâteau avant de les rouler successivement autour de la goyave. Une tranche révèle des dizaines de spirales serrées.",
+  "time": "10 tranches · 1 h",
+  "ingredients": "200 g de farine, 200 g de beurre mou, 200 g de sucre, 4 œufs, 300 g de pâte de goyave",
+  "steps": [
+   "Détendre la goyave à feu doux avec 60 ml d’eau. Fouetter beurre et sucre, incorporer les œufs un par un puis la farine.",
+   "Étaler un quart de pâte en couche très mince sur une plaque de 30 × 40 cm chemisée. Cuire 4 à 6 min à 200 °C, sans laisser brunir.",
+   "Tartiner aussitôt de goyave et rouler serré. Répéter trois fois en enroulant chaque nouvelle feuille autour du rouleau précédent. Laisser refroidir avant de trancher."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 9,
+  "region": "Nordeste",
+  "place": "Maranhão",
+  "name": "Arroz de cuxá",
+  "foods": "Riz, feuilles de roselle (vinagreira), sésame, crevettes séchées, farine de manioc",
+  "story": "Les feuilles de roselle apportent une pointe d’acidité à ce riz vert de São Luís, souvent servi avec du poisson frit.",
+  "time": "4 personnes · 30 min",
+  "ingredients": "600 g de riz cuit, 150 g de feuilles de roselle, 30 g de sésame, 60 g de crevettes séchées dessalées, 30 g de farine de manioc",
+  "steps": [
+   "Cuire les feuilles dans l’eau bouillante 5 min. Égoutter en gardant une tasse de liquide puis hacher.",
+   "Griller le sésame, le piler avec les crevettes et la farine. Délayer avec 150 ml de liquide de cuisson.",
+   "Ajouter la roselle, laisser épaissir 5 min en remuant et mélanger au riz chaud."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 10,
+  "region": "Nordeste",
+  "place": "Bahia",
+  "name": "Bobó de camarão",
+  "foods": "Crevettes, manioc, lait de coco, dendê, tomate, oignon, coriandre",
+  "story": "La purée de manioc lie la sauce et lui donne une consistance veloutée. Les crevettes restent entières.",
+  "time": "4 personnes · 55 min",
+  "ingredients": "500 g de crevettes décortiquées, 600 g de manioc doux pelé, 250 ml de lait de coco, 2 c. à soupe de dendê, 2 tomates, 1 oignon, ½ bouquet de coriandre",
+  "steps": [
+   "Faire bouillir le manioc en morceaux dans beaucoup d’eau 25 à 35 min jusqu’à tendreté. Jeter l’eau et ôter les fibres centrales.",
+   "Mixer avec le lait de coco. Faire fondre l’oignon et les tomates dans le dendê 8 min.",
+   "Verser la purée, détendre avec un peu d’eau si besoin et incorporer les crevettes. Cuire jusqu’à ce qu’elles soient opaques, environ 4 min. Finir avec la coriandre."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 11,
+  "region": "Centro-Oeste",
+  "place": "Goiás",
+  "name": "Arroz com pequi",
+  "foods": "Riz, fruit du pequi, ail, oignon, huile, sel",
+  "story": "Le pequi parfume le riz et le colore en jaune. On racle délicatement la pulpe avec les dents sans croquer le noyau épineux.",
+  "time": "4 personnes · 30 min",
+  "ingredients": "250 g de riz, 150 g de pequi en conserve, 2 gousses d’ail, 1 oignon, 2 c. à soupe d’huile",
+  "steps": [
+   "Faire suer l’oignon émincé et l’ail dans l’huile. Ajouter le pequi égoutté et le faire revenir 3 min.",
+   "Ajouter le riz, mélanger et verser 500 ml d’eau chaude salée. Couvrir et cuire 15 à 18 min à feu doux.",
+   "Laisser reposer 5 min. Si le fruit est entier, prélever seulement la pulpe en surface sans jamais mordre le noyau épineux."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 12,
+  "region": "Centro-Oeste",
+  "place": "Goiás",
+  "name": "Empadão goiano",
+  "foods": "Farine de blé, matière grasse, poulet, saucisse, fromage, olives, cœurs de palmier",
+  "story": "Sous une pâte friable, cette tourte réunit plusieurs viandes. Certaines familles y ajoutent du guariroba, un cœur de palmier amer.",
+  "time": "6 personnes · 1 h 20",
+  "ingredients": "350 g de farine, 175 g de beurre, 1 œuf, 300 g de poulet cuit effiloché, 120 g de saucisse cuite, 100 g de fromage, 60 g d’olives dénoyautées, 150 g de cœurs de palmier, 150 ml de sauce tomate",
+  "steps": [
+   "Sabler la farine avec le beurre, ajouter l’œuf, une pincée de sel et 2 à 4 cuillerées d’eau froide. Réserver 20 min au frais.",
+   "Mélanger le poulet, la saucisse en rondelles, les olives et les cœurs de palmier à la sauce. Étaler deux tiers de la pâte dans un moule de 24 cm.",
+   "Garnir, ajouter le fromage, couvrir du reste de pâte et souder les bords. Percer une cheminée et cuire 40 min à 190 °C."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 13,
+  "region": "Centro-Oeste",
+  "place": "Mato Grosso do Sul",
+  "name": "Sopa paraguaia",
+  "foods": "Semoule de maïs, lait, œufs, fromage, oignons",
+  "story": "Malgré son nom, cette spécialité venue du Paraguay se découpe en carrés. Les oignons fondants gardent le gâteau de maïs moelleux.",
+  "time": "8 parts · 55 min",
+  "ingredients": "250 g de semoule fine de maïs, 400 ml de lait, 3 œufs, 200 g de fromage frais ferme, 2 oignons, 40 g de beurre",
+  "steps": [
+   "Faire fondre les oignons émincés au beurre pendant 10 min, puis laisser tiédir.",
+   "Fouetter le lait et les œufs, ajouter la semoule, le fromage émietté et les oignons.",
+   "Verser dans un plat beurré de 22 cm. Cuire 35 à 40 min à 180 °C et découper en carrés après 10 min de repos."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 14,
+  "region": "Centro-Oeste",
+  "place": "Mato Grosso",
+  "name": "Mojica de pintado",
+  "foods": "Poisson pintado, manioc, ail, citron vert, coriandre, ciboule",
+  "story": "Dans ce ragoût de Cuiabá, les morceaux de manioc se défont à la cuisson et épaississent le bouillon autour des cubes de poisson.",
+  "time": "4 personnes · 50 min",
+  "ingredients": "600 g de pintado en cubes, 500 g de manioc doux pelé, 2 gousses d’ail, 1 citron vert, 750 ml de fumet de poisson, coriandre et ciboule",
+  "steps": [
+   "Cuire le manioc à grande eau 25 à 35 min, égoutter, jeter l’eau et retirer la fibre. Écraser la moitié.",
+   "Assaisonner le poisson d’ail et de citron. Faire frémir le fumet avec le manioc écrasé et les morceaux.",
+   "Ajouter le poisson et pocher 8 à 10 min jusqu’à cuisson à cœur. Parsemer de coriandre et ciboule."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 15,
+  "region": "Centro-Oeste",
+  "place": "Pantanal",
+  "name": "Caldo de piranha",
+  "foods": "Poisson piranha, tomate, oignon, ail, piment, herbes fraîches",
+  "story": "On filtre la chair cuite pour retirer les nombreuses arêtes avant de servir le bouillon relevé dans de petites tasses.",
+  "time": "4 bols · 45 min",
+  "ingredients": "600 g de piranha nettoyé, 2 tomates, 1 oignon, 2 gousses d’ail, 1 petit piment, 1 l d’eau, ½ bouquet de persil",
+  "steps": [
+   "Cuire le poisson à frémissement dans l’eau avec un demi-oignon pendant 20 min. Filtrer le bouillon au tamis fin.",
+   "Prélever soigneusement la chair en retirant toutes les arêtes. Faire revenir le reste d’oignon avec ail, tomates et piment pendant 8 min.",
+   "Mixer la chair avec les légumes et le bouillon. Passer de nouveau au tamis fin, réchauffer 5 min et servir avec le persil."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 16,
+  "region": "Sudeste",
+  "place": "Bertioga · São Paulo",
+  "name": "Camarão na moranga",
+  "foods": "Courge moranga (citrouille), crevettes, requeijão (fromage crémeux), crème, tomates, ail, oignon, huile d’olive, sel, poivre",
+  "story": "À Bertioga, sur le littoral de São Paulo, on apporte la courge entière à table. En servant les crevettes sur du riz blanc, on détache à la cuillère un peu de chair rôtie pour la mêler à la sauce.",
+  "time": "4 à 6 personnes · 1 h 40",
+  "ingredients": "1 courge moranga de 2 kg, 600 g de crevettes décortiquées, 200 g de requeijão, 150 ml de crème, 3 tomates, 2 gousses d’ail, 1 oignon, 2 c. à soupe d’huile d’olive, sel et poivre",
+  "steps": [
+   "Découper le chapeau de la courge, retirer les graines et huiler l’intérieur. Saler, poivrer et envelopper dans de l’aluminium. Rôtir à 180 °C environ 1 h, jusqu’à ce que la chair soit tendre et la coque encore ferme.",
+   "Pendant ce temps, faire revenir l’oignon et l’ail émincés dans le reste d’huile. Ajouter les tomates en dés et réduire 10 min. Incorporer la crème puis les crevettes et cuire 2 min.",
+   "Retirer l’aluminium. Étaler le requeijão sur les parois, remplir de sauce et remettre au four 10 à 15 min, jusqu’à ce que les crevettes soient opaques à cœur. Servir avec du riz en raclant un peu de courge."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 17,
+  "region": "Sudeste",
+  "place": "Rio de Janeiro",
+  "name": "Feijoada carioca",
+  "foods": "Haricots noirs, bœuf séché, côtes de porc, saucisses fumées, ail, laurier",
+  "story": "À Rio, la marmite s’accompagne de riz, de chou émincé, de quartiers d’orange et de farofa, de la farine de manioc grillée dans une matière grasse.",
+  "time": "6 personnes · 2 h 45 + dessalage",
+  "ingredients": "500 g de haricots noirs secs, 250 g de bœuf séché salé, 400 g de travers de porc frais, 200 g de saucisse fumée, 4 gousses d’ail, 2 feuilles de laurier",
+  "steps": [
+   "Dessaler le bœuf au frais 24 h en changeant l’eau plusieurs fois. Tremper les haricots séparément 8 h puis les égoutter.",
+   "Couvrir les haricots et le bœuf coupé de 2 l d’eau fraîche. Ajouter le laurier et laisser frémir 1 h. Ajouter les travers et cuire encore 45 min en complétant l’eau si besoin.",
+   "Dorer la saucisse en rondelles avec l’ail. Incorporer et cuire 30 min de plus jusqu’à tendreté des haricots et des viandes. Écraser une louche de haricots pour lier et goûter avant de saler."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 18,
+  "region": "Sudeste",
+  "place": "Minas Gerais",
+  "name": "Pão de queijo",
+  "foods": "Fécule de manioc (polvilho), fromage du Minas, lait, huile, œufs",
+  "story": "Le polvilho donne à ces petits pains une enveloppe fine et un cœur élastique. On les mange chauds avec un café.",
+  "time": "20 petits pains · 40 min",
+  "ingredients": "250 g de polvilho azedo, 150 g de fromage du Minas râpé, 120 ml de lait, 60 ml d’huile, 1 à 2 œufs, ½ c. à café de sel",
+  "steps": [
+   "Porter le lait, l’huile et le sel à ébullition. Verser sur la fécule en remuant à la spatule et laisser tiédir.",
+   "Pétrir avec un œuf puis le fromage. Incorporer le second œuf battu par petites touches si la pâte est trop sèche.",
+   "Façonner 20 boules avec les mains huilées. Espacer sur une plaque et cuire 20 à 25 min à 200 °C jusqu’à ce qu’elles gonflent et dorent."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 19,
+  "region": "Sudeste",
+  "place": "Espírito Santo",
+  "name": "Moqueca capixaba",
+  "foods": "Poisson, tomate, oignon, coriandre, ail, huile au roucou, citron vert",
+  "story": "Dans la panela de barro, une marmite en terre cuite, le roucou colore le bouillon. La version capixaba se prépare traditionnellement sans lait de coco ni dendê.",
+  "time": "4 personnes · 35 min",
+  "ingredients": "800 g de poisson en darnes, 4 tomates, 1 oignon, ½ bouquet de coriandre, 2 gousses d’ail, 3 c. à soupe d’huile au roucou, 1 citron vert",
+  "steps": [
+   "Frotter les darnes d’ail, de sel et de jus de citron. Hacher finement tomates et oignon.",
+   "Verser l’huile dans une cocotte, étaler la moitié des légumes puis disposer les darnes en une couche. Recouvrir du reste de légumes.",
+   "Couvrir et cuire doucement 15 à 20 min dans le jus des tomates. Secouer la cocotte sans casser le poisson, vérifier la cuisson et ajouter la coriandre."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 20,
+  "region": "Sudeste",
+  "place": "Minas Gerais",
+  "name": "Feijão tropeiro",
+  "foods": "Haricots, farine de manioc, lard, saucisse, œufs, ail, chou",
+  "story": "Les haricots égouttés sont sautés avec la charcuterie. La farine absorbe le jus et laisse les grains bien séparés.",
+  "time": "4 personnes · 25 min",
+  "ingredients": "450 g de haricots bruns cuits égouttés, 100 g de farine de manioc, 100 g de lard, 150 g de saucisse, 3 œufs, 2 gousses d’ail, 4 feuilles de chou",
+  "steps": [
+   "Dorer lard et saucisse en dés jusqu’à cuisson complète. Réserver en gardant un peu de graisse dans la poêle.",
+   "Y faire revenir l’ail et le chou finement émincé 3 min. Repousser sur le côté et brouiller les œufs dans l’espace libre.",
+   "Ajouter les haricots et la viande. Saupoudrer progressivement de farine en mélangeant à feu doux pour enrober les grains."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 21,
+  "region": "Sul",
+  "place": "Paraná",
+  "name": "Barreado",
+  "foods": "Bœuf, lard, oignon, ail, cumin, laurier, farine de manioc",
+  "story": "Sur le littoral du Paraná, on scelle le couvercle avec une pâte de farine et d’eau. Après des heures de cuisson, la viande s’effiloche. On la sert avec de la banane.",
+  "time": "6 personnes · 5 h 30",
+  "ingredients": "1,2 kg de paleron, 150 g de lard, 3 oignons, 4 gousses d’ail, 1 c. à café de cumin, 2 feuilles de laurier, 150 g de farine de manioc, 3 bananes",
+  "steps": [
+   "Pour cette version en cocotte, alterner lard, oignons émincés et gros cubes de viande. Ajouter ail, cumin, laurier et 500 ml d’eau.",
+   "Couvrir et enfourner à 150 °C environ 5 h. Vérifier de temps en temps le liquide et ajouter de l’eau chaude si nécessaire.",
+   "Retirer le laurier et effilocher la viande dans son jus. Dans chaque assiette, verser un peu de jus sur la farine, mélanger puis déposer la viande et la banane en rondelles."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 22,
+  "region": "Sul",
+  "place": "Rio Grande do Sul",
+  "name": "Arroz de carreteiro",
+  "foods": "Riz, charque (bœuf salé et séché), oignon, ail, matière grasse",
+  "story": "Les charretiers transportaient facilement la viande séchée. Une fois dessalée et revenue, elle parfume le riz qui cuit dans la même marmite.",
+  "time": "4 personnes · 45 min + dessalage",
+  "ingredients": "300 g de charque, 250 g de riz, 1 oignon, 2 gousses d’ail, 1 c. à soupe d’huile",
+  "steps": [
+   "Dessaler la viande en cubes 12 à 24 h au frais en renouvelant l’eau. La faire bouillir à l’eau fraîche jusqu’à tendreté, puis égoutter.",
+   "Dorer les dés dans l’huile. Ajouter oignon et ail hachés, puis le riz et mélanger 2 min.",
+   "Verser 500 ml d’eau bouillante, couvrir et cuire à feu doux environ 18 min. Laisser gonfler 5 min avant de servir."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 23,
+  "region": "Sul",
+  "place": "Rio Grande do Sul",
+  "name": "Churrasco gaúcho",
+  "foods": "Bœuf, notamment côte ou picanha, gros sel",
+  "story": "Les grandes pièces cuisent lentement à la chaleur des braises. On découpe la viande directement sur la broche au fil du repas.",
+  "time": "4 personnes · 35 min",
+  "ingredients": "900 g de picanha avec sa couche de gras, 1 c. à soupe de gros sel",
+  "steps": [
+   "Préparer des braises sans flammes. Tailler la picanha en tranches de 3 à 4 cm en conservant la graisse.",
+   "Saler les deux faces juste avant de griller. Saisir 3 min par face et déplacer sur une zone moins chaude pour terminer la cuisson selon l’épaisseur.",
+   "Laisser reposer 5 min sous une feuille d’aluminium, retirer le sel en excès et découper en fines lamelles perpendiculaires aux fibres."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 24,
+  "region": "Sul",
+  "place": "Santa Catarina",
+  "name": "Sequência de camarão",
+  "foods": "Crevettes, ail, huile, farine de blé, citron vert, riz",
+  "story": "À Florianópolis, les crevettes arrivent en plusieurs services, par exemple à l’ail, panées puis en sauce. Les accompagnements varient selon la maison.",
+  "time": "4 personnes · 45 min",
+  "ingredients": "900 g de crevettes décortiquées, 3 gousses d’ail, 80 g de farine, 1 œuf, 100 g de chapelure, huile de friture, 2 citrons verts, 200 ml de sauce tomate, 400 g de riz cuit",
+  "steps": [
+   "Répartir les crevettes en trois lots. Faire sauter le premier à l’huile avec l’ail émincé 3 à 4 min jusqu’à cuisson à cœur. Servir avec du citron.",
+   "Passer le deuxième lot séché dans la farine, l’œuf battu puis la chapelure. Frire à 175 °C environ 3 min, jusqu’à chair opaque. Égoutter.",
+   "Faire frémir le dernier tiers dans la sauce tomate environ 4 min, jusqu’à cuisson complète. Servir sur le riz chaud."
+  ],
+  "dessert": false
+ },
+ {
+  "i": 25,
+  "region": "Sul",
+  "place": "Serra Gaúcha",
+  "name": "Sagu de vinho",
+  "foods": "Perles de tapioca, vin rouge, sucre, cannelle, clous de girofle",
+  "story": "Les petites perles de manioc deviennent translucides en absorbant le vin épicé. Une crème à la vanille accompagne souvent ce dessert.",
+  "time": "6 coupes · 45 min + 2 h au frais",
+  "ingredients": "120 g de petites perles de tapioca, 500 ml de vin rouge, 100 g de sucre, 1 bâton de cannelle, 3 clous de girofle",
+  "steps": [
+   "Faire précuire les perles dans 1 l d’eau bouillante 15 min en remuant. Égoutter et rincer.",
+   "Faire frémir le vin avec 250 ml d’eau, les épices et le sucre. Incorporer les perles et cuire encore 15 à 20 min jusqu’à transparence.",
+   "Retirer les épices, répartir en coupes et refroidir 2 h au réfrigérateur. Ajouter éventuellement de la crème vanillée."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 26,
+  "region": "Sudeste",
+  "place": "Rio de Janeiro · Brésil",
+  "name": "Brigadeiro",
+  "foods": "Chocolat, lait concentré sucré, beurre, cacao, vermicelles de chocolat",
+  "story": "Dans les fêtes d’anniversaire, on sert ces petites truffes fondantes dans des caissettes en papier.",
+  "time": "20 pièces · 25 min + 1 h de repos",
+  "ingredients": "395 g de lait concentré sucré, 25 g de cacao non sucré, 20 g de beurre, 80 g de vermicelles de chocolat",
+  "steps": [
+   "Hors du feu, délayer le cacao dans le lait concentré dans une casserole à fond épais. Ajouter 15 g de beurre.",
+   "Cuire à feu doux 10 à 15 min en raclant le fond sans arrêt. Quand la masse se détache en bloc, étaler sur une assiette beurrée.",
+   "Laisser refroidir complètement. Beurrer les mains, rouler des billes et les enrober de vermicelles."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 27,
+  "region": "Sudeste",
+  "place": "Rio de Janeiro · Brésil",
+  "name": "Pudim de leite",
+  "foods": "Œufs, lait concentré sucré, lait entier, caramel",
+  "story": "Une couronne de flan nappée de caramel. Pour une texture lisse, on mélange les œufs doucement sans faire mousser le lait.",
+  "time": "8 parts · 1 h 40 + 6 h au frais",
+  "ingredients": "395 g de lait concentré sucré, 500 ml de lait entier, 3 œufs, 150 g de sucre, 50 ml d’eau",
+  "steps": [
+   "Chauffer le sucre avec l’eau jusqu’à couleur ambrée. Napper prudemment le fond d’un moule métallique en couronne de 20 cm.",
+   "Mélanger doucement les œufs avec les deux laits. Filtrer dans le moule et couvrir d’aluminium.",
+   "Cuire au bain-marie chaud à 160 °C pendant 75 à 90 min, jusqu’à ce que le centre soit pris mais tremblotant. Laisser tiédir, réfrigérer 6 h puis retourner sur un plat creux."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 28,
+  "region": "Nordeste",
+  "place": "Bahia · Littoral",
+  "name": "Cocada",
+  "foods": "Noix de coco fraîche, sucre, eau",
+  "story": "Les filaments de coco restent bien visibles dans cette confiserie que les vendeuses de Bahia proposent blanche ou caramélisée.",
+  "time": "12 pièces · 30 min + refroidissement",
+  "ingredients": "250 g de noix de coco fraîche râpée, 200 g de sucre, 100 ml d’eau",
+  "steps": [
+   "Faire bouillir l’eau et le sucre environ 5 min pour obtenir un sirop clair.",
+   "Ajouter la noix de coco et remuer 10 à 15 min à feu moyen jusqu’à ce que la masse se détache du fond.",
+   "Déposer des petits tas à deux cuillères sur du papier cuisson. Laisser figer complètement avant de les décoller."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 29,
+  "region": "Nordeste",
+  "place": "Bahia",
+  "name": "Quindim",
+  "foods": "Jaunes d’œufs, noix de coco, sucre, beurre, lait de coco",
+  "story": "En cuisant, la noix de coco remonte à la surface. Une fois le flan retourné, elle forme le socle de la crème jaune brillante.",
+  "time": "8 petits flans · 1 h + 2 h au frais",
+  "ingredients": "8 jaunes d’œufs, 150 g de sucre, 80 g de noix de coco fraîche râpée, 25 g de beurre fondu, 60 ml de lait de coco",
+  "steps": [
+   "Beurrer et sucrer huit petits moules en prélevant sur les quantités indiquées. Mélanger coco, lait de coco, sucre et beurre restants.",
+   "Passer les jaunes au tamis puis les incorporer doucement sans les faire mousser. Répartir dans les moules.",
+   "Cuire au bain-marie chaud à 170 °C pendant 30 à 40 min jusqu’à prise complète. Démouler tiède pour placer la couche brillante au-dessus, puis réfrigérer."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 30,
+  "region": "Nordeste",
+  "place": "Ceará · Brésil",
+  "name": "Mousse de maracujá",
+  "foods": "Fruit de la passion, crème, lait concentré sucré",
+  "story": "Le jus acidulé du fruit de la passion épaissit la crème. Les graines fraîches apportent du croquant à ce dessert servi très froid.",
+  "time": "6 verrines · 15 min + 4 h au frais",
+  "ingredients": "395 g de lait concentré sucré, 200 ml de crème entière, 150 ml de jus concentré de maracujá non sucré, 1 fruit de la passion",
+  "steps": [
+   "Mixer brièvement le lait concentré et la crème bien froide.",
+   "Verser progressivement le jus concentré et mixer encore 1 min jusqu’à épaississement.",
+   "Répartir dans six verrines et réfrigérer au moins 4 h. Déposer la pulpe fraîche et les graines sur chaque mousse."
+  ],
+  "dessert": true
+ },
+ {
+  "i": 31,
+  "region": "Sudeste",
+  "place": "Minas Gerais",
+  "name": "Romeu e Julieta",
+  "foods": "Fromage frais du Minas, pâte de goyave",
+  "story": "La douceur de la goiabada accompagne le fromage légèrement salé. Ce duo se retrouve aussi dans des tartes et des glaces.",
+  "time": "4 personnes · 10 min",
+  "ingredients": "240 g de queijo Minas frescal ou fromage frais ferme, 160 g de goiabada (pâte de goyave)",
+  "steps": [
+   "Égoutter et éponger le fromage pour garder des tranches nettes.",
+   "Couper huit tranches de fromage et huit lamelles plus fines de pâte de goyave avec un couteau humidifié.",
+   "Superposer les tranches deux par deux. Servir frais en réunissant fromage et goyave dans chaque bouchée."
+  ],
+  "dessert": true
+ }
+];
+const $=q=>document.querySelector(q);
+const form=$('form'),input=$('input'),modal=$('dialog'),tabs=[...document.querySelectorAll('.tab')];
+const regions=[...new Set(dishes.map(d=>d.region))],all='Tout le Brésil';
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let selected=all,sweets=false;
+const photo=d=>'<img src="images/brasil/'+d.i+'.webp" alt="'+d.name+'">';
+function card(d,hero=false){
+ return '<button type="button" class="card'+(hero?' hero':'')+'" data-id="'+d.i+'" aria-haspopup="dialog">'+photo(d)+
+ '<span class="copy"><small>'+d.place+'</small><span class="name" lang="pt-BR">'+d.name+'</span>'+
+ (hero?'<span>'+d.story+'</span>':'')+'<span class="meta">'+d.foods+'</span><span class="more">Voir la recette →</span></span></button>';
+}
+function showRecipe(d){
+ $('#recipe').innerHTML=photo(d)+'<div class="detail"><small>'+d.region+' · '+d.place+'</small><h2 id="titre" lang="pt-BR">'+d.name+'</h2><b>'+d.time+'</b><p>'+d.story+'</p><h3>Ingrédients</h3><ul><li>'+d.ingredients.split(', ').join('</li><li>')+'</li></ul><h3>Préparation</h3><ol><li>'+d.steps.join('</li><li>')+'</li></ol></div>';
+ modal.showModal();modal.scrollTop=0;
+}
+$('main').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-id]');
+ if(button)showRecipe(dishes[Number(button.dataset.id)]);
+});
+$('.close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
 function render(){
-const q=normalize(input.value.trim()), home=selected===all&&!q;
-const results=rows.filter(r=>(selected===all||r[0]===selected)&&normalize(r.join(' ')).includes(q));
-const feature=rows.find(r=>r[2]==='Camarão na moranga');
-star.innerHTML=home?card(feature,true):'';
-star.hidden=!home;
-document.querySelector('[role=status]').textContent=home?'25 autres spécialités à découvrir':results.length?results.length+' plat'+(results.length>1?'s':''):'Aucun plat trouvé. Essayez « Tout le Brésil » ou un autre ingrédient.';
-list.innerHTML=regions.map(region=>{
- const dishes=results.filter(r=>r[0]===region&&(!home||r!==feature));
- if(dishes.includes(feature))return '<h2 lang="pt-BR">'+region+'</h2><div class="special">'+card(feature,true)+'</div><section>'+dishes.filter(r=>r!==feature).map(r=>card(r)).join('')+'</section>';
- return dishes.length?'<h2 lang="pt-BR">'+region+'</h2><section>'+dishes.map(r=>card(r,r===feature)).join('')+'</section>':'';
-}).join('');
-form.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(selected===b.textContent)));
+ const q=normalize(input.value.trim());
+ const results=dishes.filter(d=>(!sweets||d.dessert)&&(selected===all||d.region===selected)&&normalize([d.name,d.place,d.foods,d.ingredients,d.region,d.story].join(' ')).includes(q));
+ const hero=selected===all&&!q?dishes[sweets?27:16]:null;
+ $('#star').innerHTML=hero?card(hero,true):'';
+ $('[role=status]').textContent=results.length?results.length+' recette'+(results.length>1?'s':''):'Aucune recette trouvée. Essayez un autre ingrédient ou affichez tout le Brésil.';
+ $('#list').innerHTML=regions.map(region=>{
+ const group=results.filter(d=>d.region===region&&d!==hero);
+ return group.length?'<h2 lang="pt-BR">'+region+'</h2><section>'+group.map(d=>card(d)).join('')+'</section>':'';
+ }).join('');
+ form.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(selected===b.textContent)));
 }
-for(const region of [all,...regions]){
-const b=document.createElement('button');b.type='button';b.textContent=region;b.onclick=()=>{selected=region;if(region===all)input.value='';render()};form.insertBefore(b,input);
+function changeTab(){
+ sweets=location.hash==='#sobremesas';
+ const title=sweets?'Sobremesas':'Cozinha brasileira';
+ $('h1').textContent=title;document.title=title+' · País Tropical';
+ tabs.forEach((t,i)=>{if(i===Number(sweets))t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+ $('#intro').textContent=sweets?'Huit desserts brésiliens, des cocadas de Bahia au sagu de vinho de la Serra Gaúcha.':'Découvrez les cinq régions du Brésil à travers 24 plats salés et 8 desserts. Cliquez sur un plat pour ouvrir sa recette.';
+ form.querySelectorAll('button').forEach(b=>b.remove());
+ for(const region of [all,...regions.filter(r=>!sweets||dishes.some(d=>d.dessert&&d.region===r))]){
+ const b=document.createElement('button');b.type='button';b.textContent=region;b.onclick=()=>{selected=region;if(region===all)input.value='';render()};form.insertBefore(b,input);
+ }
+ selected=all;input.value='';if(modal.open)modal.close();render();
 }
-input.oninput=render;render();
+input.oninput=render;window.addEventListener('hashchange',changeTab);changeTab();
 </script></body></html>
