@@ -5,8 +5,8 @@
 *{box-sizing:border-box}body{margin:0;color:#292522;background:#fcfaf6;font:15px/1.55 system-ui,sans-serif}header{background:#830d19;color:white}header div,main{max-width:1060px;margin:auto;padding:17px 5%}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit}header a{text-decoration:none}header strong{font: bold 20px Georgia}main{padding-top:38px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:10px 0}h1{font-size:clamp(44px,7vw,68px)}h2{font-size:29px}small,.tag{color:#80584a;font-size:12px}.tag{letter-spacing:2px;text-transform:uppercase;font-weight:bold}p{margin:8px 0 18px;color:#665d56}nav{display:flex;gap:20px;margin:26px 0;border-bottom:1px solid #d6cec3}button,input,select{font:inherit;color:inherit;max-width:100%;padding:9px 13px;border:1px solid #d6cec3;border-radius:6px;background:white}button{cursor:pointer}button:hover,button:focus-visible{border-color:#890e20;color:#890e20;background:#fff8f4}nav button{background:none;border:none;padding:10px 0;border-radius:0;border-bottom:3px solid transparent}nav button.active{border-color:#890e20;color:#890e20;font-weight:bold}.tree{text-align:center;background:radial-gradient(#d7cebe77 0.8px,transparent 1px) 0 0/14px 14px;padding:24px 2%;border:1px solid #e4dacb;border-radius:10px;margin:15px 0 26px}.pair,.generation{display:flex;justify-content:center;position:relative;gap:16px}.pair{flex:1;max-width:49%;gap:0}.person{flex:1;position:relative;padding:14px 5px;line-height:1.3;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 6px #39241209}.person b{display:block;font: bold 19px Georgia;color:#800d19;margin:5px 0}.pair .person:first-child{border-radius:7px 0 0 7px}.pair .person+.person{border-radius:0 7px 7px 0;border-left:0}.line{width:1px;height:24px;background:#a18367;margin:auto}.fork{width:calc(50% + 8px);height:18px;border:1px solid #a18367;border-bottom:none;margin:auto}.up{transform:rotate(180deg)}.event{color:#82101c;border:1px solid #dcc9ba;background:#fff7eb;font-size:13px;border-radius:30px}.row{display:block;width:100%;text-align:left;padding:15px;margin:8px 0;overflow-wrap:anywhere}.row strong{display:block;font:20px Georgia;margin:4px 0}dialog{border:none;border-radius:12px;padding:26px;color:inherit;width:min(710px,95vw);max-height:90dvh}dialog::backdrop{background:#22191088}footer{margin-top:30px;border-top:1px solid #ddd0bc;padding:22px 0}.primary{background:#830d19;color:white}label{display:block;margin:14px 0}select,input{display:block;width:100%;margin-top:5px}img{width:100%;display:block;margin:12px auto}summary{cursor:pointer}#status{color:#82101c}details{margin:12px 0;overflow-wrap:anywhere}
 @media(max-width:670px){main{padding:24px 3%}.generation{gap:8px}.generation:first-child{flex-direction:column}.pair{max-width:100%;width:100%}.tree{padding:12px 2%}.fork{width:calc(50% + 4px)}.up{display:none}#r:before,#s:before{display:block;width:100%;font-size:12px;color:#80584a}#r:before{content:"Parents d’Auguste Camille"}#s:before{content:"Parents de Marguerite Adeline"}#r,#s{flex-wrap:wrap}.person{font-size:13px}.person b{font-size:16px}.generation:last-child .pair{display:block;max-width:50%}.generation:last-child .pair button.person{width:100%;border:1px solid #d6cec3;border-radius:6px}.generation:last-child .pair button+button{margin-top:6px}.generation:last-child{align-items:flex-start}nav{gap:14px;font-size:14px}header strong{font-size:16px}}
 #foyers .generation:last-child{flex-wrap:wrap}#foyers .generation:last-child button{flex:1 1 130px}
-@media(max-width:670px){#fp:before,#ap:before{display:block;width:100%;font-size:12px;color:#80584a}#fp:before{content:"Parents du François né en 1835"}#ap:before{content:"Parents de l’Apolline née en 1841"}#fp,#ap{flex-wrap:wrap}}
-</style></head>
+@media(max-width:670px){#fp:before,#ap:before,#anc1:before,#anc2:before,#louis:before,#dard:before{display:block;width:100%;font-size:12px;color:#80584a}#fp:before{content:"Parents du François né en 1835"}#ap:before{content:"Parents de l’Apolline née en 1841"}#anc1:before{content:"Parents de Louis"}#anc2:before{content:"Parents de Marguerite"}#louis:before{content:"Parents de Nicolas Innocent"}#dard:before{content:"Parents de Marie Anne"}#fp,#ap,#anc1,#anc2,#louis,#dard{flex-wrap:wrap}}
+#fratrie{flex-wrap:wrap}#fratrie button{flex:1 1 124px}#jules{max-width:230px;margin:auto}</style></head>
 <body><header><div><strong>Blog de l’intranquilité</strong><a href="index.html">← Accueil</a></div></header>
 <main><div class="tag">Généalogie · Lorraine et Nord</div><h1>Famille</h1>
 <p>À Gondreville, deux actes de naissance à un an d’intervalle permettent de retrouver une sœur et son frère, Berthe et Charles Renel.</p>
@@ -25,12 +25,22 @@
 <div class="tree"><div class="generation"><div class="pair" id="jp"></div></div><div class="line"></div><div class="generation"><div class="pair" id="jb"></div></div><div class="line"></div><button class="event" data-act="3">Mariage Nicolas × Renel · 4 juillet 1895</button><div class="line"></div><div class="fork"></div><div class="generation" id="enfants"></div></div>
 <h2>La branche Henry</h2><p>Le mariage du 5 février 1902 nomme aussi les parents de Claire.</p>
 <div class="tree"><div class="generation"><div class="pair" id="h"></div></div><div class="line"></div><div class="generation"><div class="pair" id="ch"></div></div><div class="line"></div><button class="event" data-act="6">Mariage Renel × Henry · 1902</button></div>
-<h2>Deux pistes pour les parents de Jules</h2><p>Les naissances de François en 1835 et d’Apolline Sidonie en 1841 concordent avec les noms et les âges des parents de Jules. Chaque rapprochement reste à confirmer par le mariage du couple. Les fiches restent séparées pour que les sources puissent être comparées.</p>
-<div class="tree"><div class="generation"><div class="pair" id="fp"></div><div class="pair" id="ap"></div></div><div class="line"></div><small>Enfants respectifs des deux couples · identités probables</small><div class="generation" id="candidats"></div></div>
+<h2>La lignée Nicolas, d’Avrainville à Gondreville</h2>
+<p>En 1830, le mariage de Nicolas Innocent renvoie à sa naissance à Avrainville. Trente-trois ans plus tard, le mariage de son fils François reprend la date de décès du père et nomme la mère, Marie Anne Dardaine.</p>
+<div class="tree">
+<div class="generation"><div class="pair" id="anc1"></div><div class="pair" id="anc2"></div></div>
+<div class="line"></div><button class="event" data-act="7">Louis et Marguerite · 22 brumaire an III</button>
+<div class="line"></div><div class="generation"><div class="pair" id="louis"></div><div class="pair" id="dard"></div></div>
+<div class="line"></div><div class="generation"><div class="pair" id="inn"></div></div><div class="line"></div>
+<button class="event" data-act="28">Nicolas Innocent et Marie Anne · 5 mars 1830</button>
+<div class="line"></div><small>Les cinq enfants retrouvés à Gondreville</small><div class="generation" id="fratrie"></div></div>
+<p>Marie Catherine et Marguerite sont vraisemblablement jumelles. Leurs actes de décès indiquent deux jours le 24 décembre 1831 et quatre jours le 26 décembre. Les deux dates ramènent au 22 décembre.</p>
+<h2>Le mariage de François et d’Apolline</h2>
+<div class="tree"><div class="generation"><div class="pair" id="fp"></div><div class="pair" id="ap"></div></div><div class="line"></div><div class="generation"><div class="pair" id="candidats"></div></div><div class="line"></div><button class="event" data-act="29">Nicolas × Bourgne · 5 mai 1863 à Gye</button><div class="line"></div><div class="generation" id="jules"></div></div>
 <h2>Branches à rattacher</h2>
 <p>Chaque foyer regroupe les parents et les enfants cités dans les actes. Un même nom de famille ne suffit pas à relier deux foyers.</p>
 <div id="foyers"></div>
-<h2>À rechercher</h2><p>Le mariage de François Nicolas et d’Apolline Sidonie Bourgne permettrait de vérifier leurs lieux de naissance et les noms de leurs parents. Pour poursuivre la descendance, la marge de l’acte d’Adrien indique un mariage le 28 décembre 1926 en Moselle.</p>
+<h2>À rechercher</h2><p>La naissance de Louis Nicolas vers 1775 et le premier mariage de Marguerite permettraient de vérifier les noms de leurs parents et la graphie du nom de la mariée. Pour poursuivre la descendance, la marge de l’acte d’Adrien indique un mariage le 28 décembre 1926 en Moselle.</p>
 </section>
 <section hidden><h2>Répertoire</h2><label>Rechercher une personne<input id="search" type="search" placeholder="Nom ou prénom"></label><div id="people"></div></section>
 <section hidden><h2>Registre des actes</h2><p>Les extraits d’un même acte sont réunis. Les dates incertaines restent à vérifier sur les registres.</p><div id="acts"></div></section>
@@ -42,111 +52,722 @@
 <dialog><div class="bar"><span class="tag" id="kind"></span><button onclick="this.closest('dialog').close()">Fermer ×</button></div><div id="detail"></div></dialog>
 <script>
 const P=[
-['Charles Clément','Renel','','Père d’Auguste Camille. Il déclare aussi le décès de son fils.'],
-['Marguerite','Dor…','à préciser','Mère d’Auguste Camille. La fin de son nom est difficile à lire dans les deux extraits.'],
-['Louis','Silvain','','Père de Marguerite Adeline. Le patronyme est aussi indexé sous la forme Sylvain dans les fichiers familiaux.'],
-['Élisabeth','François','','Mère de Marguerite Adeline. Lecture du patronyme à confirmer.'],
-['Auguste Camille','Renel','1848 – 1897','Cultivateur, né le 25 mars 1848 à Gondreville. Époux de Marguerite Adeline et père de Berthe et Charles. Décédé le 27 mars 1897.'],
-['Marguerite Adeline','Silvain','1850 – 1898','Née le 25 décembre 1850 à Gondreville. Les actes de ses enfants la nomment Marguerite Adeline. La marge de son mariage semble porter « Auguste Adeline ». Décédée le 27 janvier 1898.'],
-['Berthe Louise Virginie','Renel','née en 1876','Née le 10 avril 1876 à Gondreville. Elle épouse Jules Nicolas le 4 juillet 1895, à dix-neuf ans.'],
-['Charles Octave Raymond','Renel','né en 1877','Né le 23 mai 1877 à Gondreville. Cultivateur. La mention marginale de son acte de naissance renvoie à son mariage avec Claire.'],
-['Claire Marie Madeleine','Henry','née en 1882','Le mariage indique une naissance le 26 septembre 1882, à Blénod-lès-Toul selon la lecture de l’extrait.'],
-['Joseph Nicolas …','Henry','','Père de Claire, propriétaire. Dernier prénom à vérifier.'],
-['Anne Madeleine','Mol…','à préciser','Mère de Claire. Le patronyme doit être vérifié sur l’original.'],
-['Jules','Nicolas','1873 – 1963','Né à Gondreville le 13 mai 1873. La marge de son acte indique un décès à Mohon, dans les Ardennes, en avril 1963. Cultivateur. Le conseil d’administration du 6ᵉ régiment de hussards l’autorise à se marier.'],
-['François','Nicolas','60 ans en 1895','Père de Jules. Il assiste au mariage de son fils à Gondreville. Il pourrait être le François né en 1835 dans cette commune.'],
-['Apolline Sidonie','Bourgne','54 ans en 1895','L’acte de naissance de Jules permet de corriger la lecture du mariage. Le prénom s’écrit aussi Apoline. Le rapprochement avec la naissance de 1841 est probable, compte tenu des prénoms, du nom et de l’âge.'],
-['Louis','Nicolas','Avrainville','Cultivateur et père de Nicolas Innocent.'],
-['Marguerite','Nom à vérifier','Avrainville','Mère de Nicolas Innocent.'],
-['Nicolas Innocent','Nicolas','an XIV','Né le 7 nivôse an XIV. Un père de famille de Gondreville porte les mêmes prénoms en 1831. Le lien reste à établir.'],
-['Nicolas Innocent','Nicolas','Gondreville · 1831','Père de Nicolas, Marguerite, Marie Catherine, Louis et François. Il est cultivateur à Gondreville.'],
-['Marie Anne','Dardaine','Gondreville','Fille de Nicolas Dardaine. Cinq naissances ont été relevées dans son foyer de 1831 à 1835.'],
-['Nicolas','Nicolas','1831 – 1831','Décédé à quarante jours. Le prénom comme le nom de famille se lisent Nicolas.'],
-['Marguerite','Nicolas','née en 1831','Sa naissance est rapportée sur deux pages du registre de Gondreville.'],
-['François','Nicolas','Avrainville','Cultivateur, père de Dominique et de Reine.'],
-['Magdelaine','Nom à vérifier','Avrainville','Mère de Dominique et de Reine. La graphie de son nom reste incertaine.'],
-['Dominique','Nicolas','né en 1829','Son oncle paternel, également prénommé Dominique, est témoin.'],
-['Reine Florence','Nicolas','date à préciser','Son oncle paternel Dominique Nicolas, menuisier, figure parmi les témoins.'],
-['François','Nicolas','Gondreville · 1846','Cultivateur et père de Marie Émilie. Son âge ne correspond pas à celui du père de Jules.'],
-['Victoire Joséphine','Bologne ?','Gondreville · 1846','Mère de Marie Émilie. Lecture à vérifier sur le registre.'],
-['Marie Émilie','Nicolas','née en 1846','Née à Gondreville. Nicolas Dardaine est cité comme oncle du déclarant.'],
-['Henri Joseph','Gisdal ?','Lille','Le nom est difficile à lire. Ce père déclare deux filles en 1814 et 1816. Le rapprochement avec 1822 repose sur les noms des deux parents et le métier du père.'],
-['Charlotte Joseph','Gossart','Lille','Épouse d’Henri Joseph. Son nom apparaît aussi avec un seul s.'],
-['Henriette Adolphine','Gisdal ?','née en 1814','Née à Lille à midi. La lecture du second prénom est à confirmer.'],
-['Charlotte Victoire','Gisdal ?','née en 1816','Née à Lille à cinq heures et demie du matin.'],
-['Fille sans prénom visible','Gisdal ?','née en 1822','Le bas de la page manque. Les prénoms de l’enfant restent inconnus.'],
-['Jean Baptiste Joseph','Gisdal ?','Lille','Père de Hyacinthe Catherine.'],
-['Catherine Marie Joseph','Delmotte ?','Lille','Mère de Hyacinthe Catherine. Lecture provisoire.'],
-['Hyacinthe Catherine','Gisdal ?','née en 1822','Née la veille de la déclaration du 24 juin.'],
-['Alexandre Benjamin Joseph','Gisdal ?','Lille','Père de Louis Adolphe. Son prénom rappelle celui du témoin de 1814, mais les âges ne concordent pas clairement.'],
-['Victoire Joseph','Delem…','Lille','Mère de Louis Adolphe. Nom à compléter.'],
-['Louis Adolphe','Gisdal ?','né en 1816','Louis et Aimable figurent comme oncle et grand-oncle paternels.'],
-['Jeanne Marie','Nicolas','1897 – 1986','Née le 11 mai 1897 à Gondreville, fille de Jules Nicolas et de Berthe Renel. Une mention en marge signale son décès dans la même commune en septembre 1986.'],
-['Adrien Jules','Nicolas','né en 1899','Né le 7 juin 1899 à Gondreville. Sa naissance est déclarée le lendemain. La marge mentionne un mariage le 28 décembre 1926 en Moselle avec Anne-Marie, dont le patronyme reste à vérifier.'],
-['Marie Catherine','Nicolas','née en 1831','Fille de Nicolas Innocent Nicolas et de Marie Anne Dardaine. Son grand-père maternel est cité dans l’acte.'],
-['Louis','Nicolas','né en 1833','Né le 7 avril 1833 à midi à Gondreville. Ses parents habitent rue Lafayette.'],
-['François','Nicolas','né en 1835','Né le 23 janvier 1835 à Gondreville. Il aurait 38 ans en mai 1873 et 60 ans en juillet 1895, comme le père de Jules. Identité à confirmer.'],
-['Joseph','Bourgne','cultivateur','Père d’Apolline Sidonie dans l’acte de 1841. Deux de ses frères sont témoins.'],
-['Reine','Nom à préciser','27 ans en 1841','Épouse de Joseph Bourgne. La lecture du patronyme demande une autre source.'],
-['Apolline Sidonie','Bourgne','née en 1841','Née le 19 avril 1841 selon la lecture de l’acte n° 5. Il s’agit vraisemblablement de la mère de Jules. Cette fiche reste distincte en attendant la preuve de son identité.'],
-['Nicolas','Dardaine','grand-père maternel','Père de Marie Anne. Témoin de la naissance de plusieurs de ses petits-enfants.']
+ [
+  "Charles Clément",
+  "Renel",
+  "",
+  "Père d’Auguste Camille. Il déclare aussi le décès de son fils."
+ ],
+ [
+  "Marguerite",
+  "Dor…",
+  "à préciser",
+  "Mère d’Auguste Camille. La fin de son nom est difficile à lire dans les deux extraits."
+ ],
+ [
+  "Louis",
+  "Silvain",
+  "",
+  "Père de Marguerite Adeline. Le patronyme est aussi indexé sous la forme Sylvain dans les fichiers familiaux."
+ ],
+ [
+  "Élisabeth",
+  "François",
+  "",
+  "Mère de Marguerite Adeline. Lecture du patronyme à confirmer."
+ ],
+ [
+  "Auguste Camille",
+  "Renel",
+  "1848 – 1897",
+  "Cultivateur, né le 25 mars 1848 à Gondreville. Époux de Marguerite Adeline et père de Berthe et Charles. Décédé le 27 mars 1897."
+ ],
+ [
+  "Marguerite Adeline",
+  "Silvain",
+  "1850 – 1898",
+  "Née le 25 décembre 1850 à Gondreville. Les actes de ses enfants la nomment Marguerite Adeline. La marge de son mariage semble porter « Auguste Adeline ». Décédée le 27 janvier 1898."
+ ],
+ [
+  "Berthe Louise Virginie",
+  "Renel",
+  "née en 1876",
+  "Née le 10 avril 1876 à Gondreville. Elle épouse Jules Nicolas le 4 juillet 1895, à dix-neuf ans."
+ ],
+ [
+  "Charles Octave Raymond",
+  "Renel",
+  "né en 1877",
+  "Né le 23 mai 1877 à Gondreville. Cultivateur. La mention marginale de son acte de naissance renvoie à son mariage avec Claire."
+ ],
+ [
+  "Claire Marie Madeleine",
+  "Henry",
+  "née en 1882",
+  "Le mariage indique une naissance le 26 septembre 1882, à Blénod-lès-Toul selon la lecture de l’extrait."
+ ],
+ [
+  "Joseph Nicolas …",
+  "Henry",
+  "",
+  "Père de Claire, propriétaire. Dernier prénom à vérifier."
+ ],
+ [
+  "Anne Madeleine",
+  "Mol…",
+  "à préciser",
+  "Mère de Claire. Le patronyme doit être vérifié sur l’original."
+ ],
+ [
+  "Jules",
+  "Nicolas",
+  "1873 – 1963",
+  "Né à Gondreville le 13 mai 1873. La marge de son acte indique un décès à Mohon, dans les Ardennes, en avril 1963. Cultivateur. Le conseil d’administration du 6ᵉ régiment de hussards l’autorise à se marier."
+ ],
+ [
+  "François",
+  "Nicolas",
+  "né en 1835",
+  "Né le 23 janvier 1835 à Gondreville, fils de Nicolas Innocent Nicolas et de Marie Anne Dardaine. Cultivateur, il épouse Apolline Sidonie Bourgne à Gye le 5 mai 1863."
+ ],
+ [
+  "Apolline Sidonie",
+  "Bourgne",
+  "née en 1841",
+  "Née le 19 avril 1841 à Gye, fille de Joseph Bourgne et de Reine. Le mariage de 1863 reprend sa date de naissance et nomme ses parents."
+ ],
+ [
+  "Louis",
+  "Nicolas",
+  "mort en 1811",
+  "Laboureur à Avrainville. Déclaré âgé de 19 ans à son mariage et de 35 ans à son décès le 22 janvier 1811."
+ ],
+ [
+  "Marguerite",
+  "Halfon ?",
+  "Avrainville",
+  "Épouse de Louis Nicolas et mère de Nicolas Innocent. Le nom est indexé Halfon dans les archives familiales. Une lecture Hasson est aussi possible."
+ ],
+ null,
+ [
+  "Nicolas Innocent",
+  "Nicolas",
+  "1805 – 1836",
+  "Né le 7 nivôse an XIV à Avrainville. Son mariage du 5 mars 1830 cite l’inscription du lendemain, le 8 nivôse. Cultivateur à Gondreville, il meurt le 11 janvier 1836."
+ ],
+ [
+  "Marie Anne",
+  "Dardaine",
+  "née en 1808",
+  "Fille de Nicolas Dardaine et de Catherine. Son mariage renvoie à une inscription du 23 janvier 1808 à Gondreville. Veuve en 1836, elle assiste au mariage de François en 1863."
+ ],
+ [
+  "Nicolas",
+  "Nicolas",
+  "1831 – 1831",
+  "Décédé à quarante jours. Le prénom comme le nom de famille se lisent Nicolas."
+ ],
+ [
+  "Marguerite",
+  "Nicolas",
+  "1831 – 1831",
+  "Décédée le 26 décembre à quatre jours. Sa sœur Marie Catherine, vraisemblablement sa jumelle, meurt deux jours avant elle."
+ ],
+ [
+  "François",
+  "Nicolas",
+  "Avrainville",
+  "Cultivateur, père de Dominique et de Reine."
+ ],
+ [
+  "Magdelaine",
+  "Nom à vérifier",
+  "Avrainville",
+  "Mère de Dominique et de Reine. La graphie de son nom reste incertaine."
+ ],
+ [
+  "Dominique",
+  "Nicolas",
+  "né en 1829",
+  "Son oncle paternel, également prénommé Dominique, est témoin."
+ ],
+ [
+  "Reine Florence",
+  "Nicolas",
+  "date à préciser",
+  "Son oncle paternel Dominique Nicolas, menuisier, figure parmi les témoins."
+ ],
+ [
+  "François",
+  "Nicolas",
+  "Gondreville · 1846",
+  "Cultivateur et père de Marie Émilie. Son âge ne correspond pas à celui du père de Jules."
+ ],
+ [
+  "Victoire Joséphine",
+  "Bologne ?",
+  "Gondreville · 1846",
+  "Mère de Marie Émilie. Lecture à vérifier sur le registre."
+ ],
+ [
+  "Marie Émilie",
+  "Nicolas",
+  "née en 1846",
+  "Née à Gondreville. Nicolas Dardaine est cité comme oncle du déclarant."
+ ],
+ [
+  "Henri Joseph",
+  "Gisdal ?",
+  "Lille",
+  "Le nom est difficile à lire. Ce père déclare deux filles en 1814 et 1816. Le rapprochement avec 1822 repose sur les noms des deux parents et le métier du père."
+ ],
+ [
+  "Charlotte Joseph",
+  "Gossart",
+  "Lille",
+  "Épouse d’Henri Joseph. Son nom apparaît aussi avec un seul s."
+ ],
+ [
+  "Henriette Adolphine",
+  "Gisdal ?",
+  "née en 1814",
+  "Née à Lille à midi. La lecture du second prénom est à confirmer."
+ ],
+ [
+  "Charlotte Victoire",
+  "Gisdal ?",
+  "née en 1816",
+  "Née à Lille à cinq heures et demie du matin."
+ ],
+ [
+  "Fille sans prénom visible",
+  "Gisdal ?",
+  "née en 1822",
+  "Le bas de la page manque. Les prénoms de l’enfant restent inconnus."
+ ],
+ [
+  "Jean Baptiste Joseph",
+  "Gisdal ?",
+  "Lille",
+  "Père de Hyacinthe Catherine."
+ ],
+ [
+  "Catherine Marie Joseph",
+  "Delmotte ?",
+  "Lille",
+  "Mère de Hyacinthe Catherine. Lecture provisoire."
+ ],
+ [
+  "Hyacinthe Catherine",
+  "Gisdal ?",
+  "née en 1822",
+  "Née la veille de la déclaration du 24 juin."
+ ],
+ [
+  "Alexandre Benjamin Joseph",
+  "Gisdal ?",
+  "Lille",
+  "Père de Louis Adolphe. Son prénom rappelle celui du témoin de 1814, mais les âges ne concordent pas clairement."
+ ],
+ [
+  "Victoire Joseph",
+  "Delem…",
+  "Lille",
+  "Mère de Louis Adolphe. Nom à compléter."
+ ],
+ [
+  "Louis Adolphe",
+  "Gisdal ?",
+  "né en 1816",
+  "Louis et Aimable figurent comme oncle et grand-oncle paternels."
+ ],
+ [
+  "Jeanne Marie",
+  "Nicolas",
+  "1897 – 1986",
+  "Née le 11 mai 1897 à Gondreville, fille de Jules Nicolas et de Berthe Renel. Une mention en marge signale son décès dans la même commune en septembre 1986."
+ ],
+ [
+  "Adrien Jules",
+  "Nicolas",
+  "né en 1899",
+  "Né le 7 juin 1899 à Gondreville. Sa naissance est déclarée le lendemain. La marge mentionne un mariage le 28 décembre 1926 en Moselle avec Anne-Marie, dont le patronyme reste à vérifier."
+ ],
+ [
+  "Marie Catherine",
+  "Nicolas",
+  "1831 – 1831",
+  "Morte le 24 décembre à deux jours. Les dates, les lieux et les noms des parents concordent avec ceux de Marguerite, probablement sa jumelle."
+ ],
+ [
+  "Louis",
+  "Nicolas",
+  "né en 1833",
+  "Né le 7 avril 1833 à midi à Gondreville. Ses parents habitent rue Lafayette."
+ ],
+ null,
+ [
+  "Joseph",
+  "Bourgne",
+  "cultivateur",
+  "Père d’Apolline Sidonie dans l’acte de 1841. Deux de ses frères sont témoins."
+ ],
+ [
+  "Reine",
+  "Nom à préciser",
+  "27 ans en 1841",
+  "Épouse de Joseph Bourgne. La lecture du patronyme demande une autre source."
+ ],
+ null,
+ [
+  "Nicolas",
+  "Dardaine",
+  "grand-père maternel",
+  "Époux de Catherine et père de Marie Anne. Témoin de plusieurs naissances, il déclare aussi le décès de Marie Catherine avec le père de l’enfant."
+ ],
+ [
+  "Catherine",
+  "Nom à préciser",
+  "Gondreville",
+  "Épouse de Nicolas Dardaine. Le mariage de leur fille Marie Anne les mentionne tous les deux."
+ ],
+ [
+  "Nicolas",
+  "Nicolas",
+  "père de Louis",
+  "Le mariage de l’an III le nomme comme père du marié. Il est distinct du nourrisson mort en 1831."
+ ],
+ [
+  "Catherine",
+  "La Cour ?",
+  "mère de Louis",
+  "Le patronyme se lit probablement La Cour ou Lacour."
+ ],
+ [
+  "Claude",
+  "Halfon ?",
+  "père de Marguerite",
+  "Le mariage de sa fille le dit décédé. Un autre Claude, frère de la mariée, est témoin."
+ ],
+ [
+  "Christophe ?",
+  "Nom à préciser",
+  "mère de Marguerite",
+  "Lecture du prénom incertaine dans le mariage de l’an III."
+ ],
+ [
+  "Marguerite",
+  "Nicolas",
+  "morte en 1891",
+  "Veuve de Claude Antoine Saint-Vincent, selon la lecture de l’acte. Le décès de 1891 concerne une adulte et non le nourrisson de 1831. Son rattachement reste ouvert."
+ ],
+ [
+  "Louis",
+  "Nicolas",
+  "frère de Nicolas Innocent",
+  "Cultivateur, il déclare le décès de son frère en 1836. Il est distinct du père mort en 1811 et du fils né en 1833."
+ ],
+ [
+  "Louis",
+  "Dardaine",
+  "beau-frère du défunt",
+  "Propriétaire, il déclare le décès de Nicolas Innocent en 1836 avec Louis Nicolas."
+ ]
 ]
 const A=[
-['1875 · Gondreville','Mariage Renel × Silvain','Acte n° 4 du 2 mars. Les deux futurs époux, leurs dates de naissance et leurs parents figurent sur la première page.',[0,1,2,3,4,5]],
-['1876 · Gondreville','Naissance de Berthe Renel','Acte n° 16 du 10 avril. Auguste Camille déclare la naissance de sa fille et nomme son épouse Marguerite Adeline.',[4,5,6]],
-['1877 · Gondreville','Naissance de Charles Renel','Acte n° 20 du 23 mai. La seconde image agrandit la mention du mariage ajoutée en 1902.',[4,5,7]],
-['4 juillet 1895 · Gondreville','Mariage de Jules Nicolas et Berthe Renel','Jules Nicolas, cultivateur de 22 ans, épouse Berthe Louise Virginie Renel, 19 ans. Les publications ont eu lieu les 16 et 23 juin. La marge de l’acte n° 6 confirme les noms et la date. Plusieurs vues se recouvrent.',[11,6,12,13,4,5]],
-['1897 · Gondreville','Décès d’Auguste Camille Renel','Acte n° 16 dressé le 28 mars pour un décès survenu la veille. Charles Clément, père du défunt, figure parmi les déclarants.',[0,1,4,5]],
-['1898 · Gondreville','Décès de Marguerite Adeline Silvain','Acte n° 4 du 27 janvier. La défunte est dite veuve d’Auguste Camille Renel. Le mariage de Charles confirme la date.',[2,3,4,5]],
-['1902 · 5 février','Mariage Renel × Henry','Acte n° 3. Charles Octave Raymond Renel et Claire Marie Madeleine Henry se marient. Le texte mentionne les décès des parents de Charles et identifie ceux de Claire. Plusieurs vues couvrent les mêmes passages.',[4,5,7,8,9,10]],
-['Branche à rattacher','Mariage Halfon','L’extrait mentionne Marguerite Halfon. Il manque un acte intermédiaire pour établir une parenté avec la branche Renel.',[]],
-['Classement provisoire','Autres documents','Pièces en attente de rattachement.',[]],
-['7 nivôse an XIV · Avrainville','Naissance de Nicolas Innocent','Acte n° 5. Louis Nicolas déclare le 8 nivôse un fils né la veille à neuf heures du soir.',[14,15,16]],
-['7 juillet 1829 · Avrainville','Naissance de Dominique Nicolas','Acte n° 7. Le père François est cultivateur. Dominique Nicolas, menuisier et oncle paternel, est témoin.',[21,22,23]],
-['Date absente · Avrainville','Naissance de Reine Florence Nicolas','Les noms des parents et la présence du même oncle paternel permettent de rapprocher cette naissance de celle de Dominique. Le haut de la page manque.',[21,22,24]],
-['1831 · Gondreville','Décès de Nicolas Nicolas','Acte n° 11 en deux vues. Le père déclare le décès de son fils âgé de quarante jours. Le début de l’acte suivant ne concerne pas cet enfant.',[17,18,19]],
-['1831 · Gondreville','Naissance de Marguerite Nicolas','Acte n° 36 en deux parties. Le prénom Marguerite figure au début de la seconde page. Le grand-père maternel est témoin. La date et le lien avec la naissance de Marie Catherine doivent être vérifiés sur le registre complet.',[17,18,20,47]],
-['9 août 1846 (année à vérifier) · Gondreville','Naissance de Marie Émilie Nicolas','Acte n° 31 en deux parties. François Nicolas déclare la naissance de sa fille à trois heures du soir. La ressemblance avec les noms des parents de Jules demande vérification.',[25,26,27]],
-['7 avril 1814 · Lille','Naissance d’Henriette Adolphine','L’acte cite un oncle paternel, Alexandre, et le grand-père maternel. Pour les cinq actes de Lille, la transcription Gisdal est provisoire.',[28,29,30]],
-['17 juin 1816 · Lille','Naissance de Charlotte Victoire','Henri Joseph déclare sa fille le jour de la naissance. Les parents sont tous deux natifs de Lille.',[28,29,31]],
-['23 septembre 1816 · Lille','Naissance de Louis Adolphe','Le père est Alexandre Benjamin Joseph. Les témoins appartiennent à deux générations de la famille paternelle.',[36,37,38]],
-['20 janvier 1822 · Lille','Naissance d’une fille, prénom manquant','L’enfant est née à quatre heures du matin. La vue s’arrête avant les prénoms. Le rattachement au foyer d’Henri Joseph est probable.',[28,29,32]],
-['23 juin 1822 · Lille','Naissance de Hyacinthe Catherine','La déclaration du 24 juin indique une naissance la veille à trois heures de relevée. Les parents sont natifs de Lille.',[33,34,35]],
-['13 mai 1873 · Gondreville','Naissance de Jules Nicolas','Acte n° 20. François Nicolas, cultivateur de 38 ans, déclare son fils. La mère est Apolline Sidonie Bourgne. Une mention marginale signale le décès à Mohon dans les Ardennes.',[11,12,13]],
-['11 mai 1897 · Gondreville','Naissance de Jeanne Marie Nicolas','Jules, cultivateur de 24 ans, déclare sa fille née à une heure du matin. Berthe Louise Virginie Renel a 21 ans. La seconde vue reproduit les mentions de mariage et de décès.',[39,11,6]],
-['7 juin 1899 · Gondreville','Naissance d’Adrien Jules Nicolas','Acte n° 11 dressé le 8 juin. Jules déclare que Berthe Louise Virginie Renel a accouché la veille à dix heures du matin. La marge indique un mariage en 1926.',[40,11,6]],
-['23 janvier 1831 · Gondreville','Naissance de Nicolas Nicolas','Acte n° 2. Né à une heure du matin chez son grand-père maternel Nicolas Dardaine. Deux vues du début et une de la fin.',[19,17,18,47]],
-['22 décembre 1831 · Gondreville','Naissance de Marie Catherine Nicolas','L’acte désigne Nicolas Innocent Nicolas et Marie Anne Dardaine. Le grand-père maternel apparaît parmi les témoins. Le jour est à confirmer sur le registre.',[41,17,18,47]],
-['7 avril 1833 · Gondreville','Naissance de Louis Nicolas','Acte en deux vues. Le père indique une naissance à midi dans la maison familiale, rue Lafayette.',[42,17,18]],
-['23 janvier 1835 · Gondreville','Naissance de François Nicolas','Acte n° 4. Le père, Nicolas Innocent Nicolas, cultivateur, déclare la naissance à onze heures du matin. Marie Anne Dardaine est son épouse.',[43,17,18]],
-['19 avril 1841 · commune à vérifier','Naissance d’Apolline Sidonie Bourgne','Acte n° 5 dressé le 20 avril pour une naissance la veille à cinq heures du matin. Les témoins François et François Joseph Bourgne sont frères du père.',[46,44,45]]
+ [
+  "1875 · Gondreville",
+  "Mariage Renel × Silvain",
+  "Acte n° 4 du 2 mars. Les deux futurs époux, leurs dates de naissance et leurs parents figurent sur la première page.",
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ ],
+ [
+  "1876 · Gondreville",
+  "Naissance de Berthe Renel",
+  "Acte n° 16 du 10 avril. Auguste Camille déclare la naissance de sa fille et nomme son épouse Marguerite Adeline.",
+  [
+   4,
+   5,
+   6
+  ]
+ ],
+ [
+  "1877 · Gondreville",
+  "Naissance de Charles Renel",
+  "Acte n° 20 du 23 mai. La seconde image agrandit la mention du mariage ajoutée en 1902.",
+  [
+   4,
+   5,
+   7
+  ]
+ ],
+ [
+  "4 juillet 1895 · Gondreville",
+  "Mariage de Jules Nicolas et Berthe Renel",
+  "Jules Nicolas, cultivateur de 22 ans, épouse Berthe Louise Virginie Renel, 19 ans. Les publications ont eu lieu les 16 et 23 juin. La marge de l’acte n° 6 confirme les noms et la date. Plusieurs vues se recouvrent.",
+  [
+   11,
+   6,
+   12,
+   13,
+   4,
+   5
+  ]
+ ],
+ [
+  "1897 · Gondreville",
+  "Décès d’Auguste Camille Renel",
+  "Acte n° 16 dressé le 28 mars pour un décès survenu la veille. Charles Clément, père du défunt, figure parmi les déclarants.",
+  [
+   0,
+   1,
+   4,
+   5
+  ]
+ ],
+ [
+  "1898 · Gondreville",
+  "Décès de Marguerite Adeline Silvain",
+  "Acte n° 4 du 27 janvier. La défunte est dite veuve d’Auguste Camille Renel. Le mariage de Charles confirme la date.",
+  [
+   2,
+   3,
+   4,
+   5
+  ]
+ ],
+ [
+  "1902 · 5 février",
+  "Mariage Renel × Henry",
+  "Acte n° 3. Charles Octave Raymond Renel et Claire Marie Madeleine Henry se marient. Le texte mentionne les décès des parents de Charles et identifie ceux de Claire. Plusieurs vues couvrent les mêmes passages.",
+  [
+   4,
+   5,
+   7,
+   8,
+   9,
+   10
+  ]
+ ],
+ [
+  "22 brumaire an III · Avrainville",
+  "Mariage de Louis Nicolas et Marguerite Halfon (?)",
+  "Le 12 novembre 1794, Louis, laboureur de 19 ans, épouse Marguerite, veuve de 31 ans. Les pages citent les parents des époux. Le nom de la mariée reste à vérifier.",
+  [
+   14,
+   15,
+   49,
+   50,
+   51,
+   52
+  ]
+ ],
+ [
+  "Classement provisoire",
+  "Autres documents",
+  "Pièces en attente de rattachement.",
+  []
+ ],
+ [
+  "7 nivôse an XIV · Avrainville",
+  "Naissance de Nicolas Innocent",
+  "Acte n° 5. Louis Nicolas déclare le 8 nivôse un fils né la veille à neuf heures du soir.",
+  [
+   14,
+   15,
+   17
+  ]
+ ],
+ [
+  "7 juillet 1829 · Avrainville",
+  "Naissance de Dominique Nicolas",
+  "Acte n° 7. Le père François est cultivateur. Dominique Nicolas, menuisier et oncle paternel, est témoin.",
+  [
+   21,
+   22,
+   23
+  ]
+ ],
+ [
+  "Date absente · Avrainville",
+  "Naissance de Reine Florence Nicolas",
+  "Les noms des parents et la présence du même oncle paternel permettent de rapprocher cette naissance de celle de Dominique. Le haut de la page manque.",
+  [
+   21,
+   22,
+   24
+  ]
+ ],
+ [
+  "1831 · Gondreville",
+  "Décès de Nicolas Nicolas",
+  "Acte n° 11. Le père déclare le décès de son fils âgé de quarante jours. Une vue de la fin de cet acte figure aussi dans le lot du mariage de Nicolas Innocent.",
+  [
+   17,
+   18,
+   19
+  ]
+ ],
+ [
+  "22 décembre 1831 · Gondreville",
+  "Naissance de Marguerite Nicolas",
+  "L’âge de quatre jours inscrit dans le décès du 26 décembre confirme la lecture de la date. La naissance de Marie Catherine est déclarée le même jour.",
+  [
+   17,
+   18,
+   20,
+   47
+  ]
+ ],
+ [
+  "9 août 1846 (année à vérifier) · Gondreville",
+  "Naissance de Marie Émilie Nicolas",
+  "François Nicolas déclare la naissance de sa fille à trois heures du soir. Il s’agit d’un autre François que celui né en 1835.",
+  [
+   25,
+   26,
+   27
+  ]
+ ],
+ [
+  "7 avril 1814 · Lille",
+  "Naissance d’Henriette Adolphine",
+  "L’acte cite un oncle paternel, Alexandre, et le grand-père maternel. Pour les cinq actes de Lille, la transcription Gisdal est provisoire.",
+  [
+   28,
+   29,
+   30
+  ]
+ ],
+ [
+  "17 juin 1816 · Lille",
+  "Naissance de Charlotte Victoire",
+  "Henri Joseph déclare sa fille le jour de la naissance. Les parents sont tous deux natifs de Lille.",
+  [
+   28,
+   29,
+   31
+  ]
+ ],
+ [
+  "23 septembre 1816 · Lille",
+  "Naissance de Louis Adolphe",
+  "Le père est Alexandre Benjamin Joseph. Les témoins appartiennent à deux générations de la famille paternelle.",
+  [
+   36,
+   37,
+   38
+  ]
+ ],
+ [
+  "20 janvier 1822 · Lille",
+  "Naissance d’une fille, prénom manquant",
+  "L’enfant est née à quatre heures du matin. La vue s’arrête avant les prénoms. Le rattachement au foyer d’Henri Joseph est probable.",
+  [
+   28,
+   29,
+   32
+  ]
+ ],
+ [
+  "23 juin 1822 · Lille",
+  "Naissance de Hyacinthe Catherine",
+  "La déclaration du 24 juin indique une naissance la veille à trois heures de relevée. Les parents sont natifs de Lille.",
+  [
+   33,
+   34,
+   35
+  ]
+ ],
+ [
+  "13 mai 1873 · Gondreville",
+  "Naissance de Jules Nicolas",
+  "Acte n° 20. François Nicolas, cultivateur de 38 ans, déclare son fils. La mère est Apolline Sidonie Bourgne. Une mention marginale signale le décès à Mohon dans les Ardennes.",
+  [
+   11,
+   12,
+   13
+  ]
+ ],
+ [
+  "11 mai 1897 · Gondreville",
+  "Naissance de Jeanne Marie Nicolas",
+  "Jules, cultivateur de 24 ans, déclare sa fille née à une heure du matin. Berthe Louise Virginie Renel a 21 ans. La seconde vue reproduit les mentions de mariage et de décès.",
+  [
+   39,
+   11,
+   6
+  ]
+ ],
+ [
+  "7 juin 1899 · Gondreville",
+  "Naissance d’Adrien Jules Nicolas",
+  "Acte n° 11 dressé le 8 juin. Jules déclare que Berthe Louise Virginie Renel a accouché la veille à dix heures du matin. La marge indique un mariage en 1926.",
+  [
+   40,
+   11,
+   6
+  ]
+ ],
+ [
+  "23 janvier 1831 · Gondreville",
+  "Naissance de Nicolas Nicolas",
+  "Acte n° 2. Né à une heure du matin chez son grand-père maternel Nicolas Dardaine. Les vues de la fin mentionnent la présentation de l’enfant et le choix du prénom.",
+  [
+   19,
+   17,
+   18,
+   47
+  ]
+ ],
+ [
+  "22 décembre 1831 · Gondreville",
+  "Naissance de Marie Catherine Nicolas",
+  "Le grand-père maternel est témoin. Le décès à deux jours, le 24 décembre, confirme la date du 22.",
+  [
+   41,
+   17,
+   18,
+   47
+  ]
+ ],
+ [
+  "7 avril 1833 · Gondreville",
+  "Naissance de Louis Nicolas",
+  "Acte en deux vues. Le père indique une naissance à midi dans la maison familiale, rue Lafayette.",
+  [
+   42,
+   17,
+   18
+  ]
+ ],
+ [
+  "23 janvier 1835 · Gondreville",
+  "Naissance de François Nicolas",
+  "Acte n° 4. Le père, Nicolas Innocent Nicolas, cultivateur, déclare la naissance à onze heures du matin. Marie Anne Dardaine est son épouse.",
+  [
+   12,
+   17,
+   18
+  ]
+ ],
+ [
+  "19 avril 1841 · Gye",
+  "Naissance d’Apolline Sidonie Bourgne",
+  "Acte n° 5 dressé le 20 avril pour une naissance la veille à cinq heures du matin. Les témoins François et François Joseph Bourgne sont frères du père.",
+  [
+   13,
+   44,
+   45
+  ]
+ ],
+ [
+  "5 mars 1830 · Gondreville",
+  "Mariage de Nicolas Innocent Nicolas et Marie Anne Dardaine",
+  "Le marié, cultivateur de 24 ans, vient d’Avrainville. Son père Louis est mort et sa mère Marguerite consent par acte notarié. Les parents de Marie Anne sont présents.",
+  [
+   17,
+   18,
+   14,
+   15,
+   47,
+   48
+  ]
+ ],
+ [
+  "5 mai 1863 · Gye",
+  "Mariage de François Nicolas et Apolline Sidonie Bourgne",
+  "L’acte n° 1 cite les naissances du 23 janvier 1835 et du 19 avril 1841. Il nomme les quatre parents et précise que le père de François est décédé le 11 janvier 1836.",
+  [
+   12,
+   13,
+   17,
+   18,
+   44,
+   45
+  ]
+ ],
+ [
+  "22 janvier 1811 · Avrainville",
+  "Décès de Louis Nicolas",
+  "Acte n° 1 dressé le 23 janvier. Louis, cultivateur de 35 ans et époux de Marguerite, est mort la veille à onze heures du soir.",
+  [
+   14,
+   15
+  ]
+ ],
+ [
+  "11 janvier 1836 · Gondreville",
+  "Décès de Nicolas Innocent Nicolas",
+  "Acte n° 3. Le défunt, cultivateur de 30 ans, est l’époux de Marie Dardaine. Son frère Louis Nicolas et son beau-frère Louis Dardaine déclarent le décès.",
+  [
+   17,
+   18,
+   54,
+   55
+  ]
+ ],
+ [
+  "24 décembre 1831 · Gondreville",
+  "Décès de Marie Catherine Nicolas",
+  "Âgée de deux jours, Marie Catherine meurt à une heure et demie du matin. Son père et son grand-père maternel sont déclarants.",
+  [
+   41,
+   17,
+   18,
+   47
+  ]
+ ],
+ [
+  "26 décembre 1831 · Gondreville",
+  "Décès de Marguerite Nicolas à quatre jours",
+  "Le décès est déclaré par le père de Marguerite et un voisin. Le texte nomme aussi sa mère Marie Anne Dardaine.",
+  [
+   20,
+   17,
+   18
+  ]
+ ],
+ [
+  "24 décembre 1891 · Gondreville",
+  "Décès de Marguerite Nicolas, veuve Saint-Vincent",
+  "Acte n° 35. L’un des déclarants est son fils. Le nom et le lieu sont communs aux deux Marguerite, mais l’âge et la filiation les distinguent.",
+  [
+   53
+  ]
+ ]
 ]
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],name=i=>P[i].slice(0,2).join(' '),person=i=>'<button class="person" data-person="'+i+'">'+P[i][0]+'<b>'+P[i][1]+'</b><small>'+P[i][2]+'</small></button>',row=(a,i)=>'<button class="row" data-act="'+i+'"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></button>'
-for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[43,46]}))$('#'+id).innerHTML=ids.map(person).join('')
+for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11]}))$('#'+id).innerHTML=ids.map(person).join('')
 for(const [title,parents,children] of [
-['Avrainville · An XIV',[14,15],[16]],['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · Les cinq enfants Nicolas–Dardaine',[17,18],[19,20,41,42,43]],['Gondreville · 1846',[25,26],[27]],['Lille · 1814 à 1822 · Patronyme à vérifier',[28,29],[30,31,32]],['Lille · Septembre 1816',[36,37],[38]],['Lille · Juin 1822',[33,34],[35]]]){
+['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · 1846',[25,26],[27]],['Lille · 1814 à 1822 · Patronyme à vérifier',[28,29],[30,31,32]],['Lille · Septembre 1816',[36,37],[38]],['Lille · Juin 1822',[33,34],[35]]]){
 $('#foyers').innerHTML+='<details><summary>'+title+'</summary><div class="tree"><div class="generation"><div class="pair">'+parents.map(person).join('')+'</div></div><div class="line"></div><small>Enfant'+(children.length>1?'s':'')+'</small><div class="generation">'+children.map(person).join('')+'</div></div></details>'
 }
 all('nav button').forEach((el,i)=>el.onclick=()=>{all('section').forEach((s,j)=>s.hidden=i!==j);all('nav button').forEach(b=>b.classList.toggle('active',b===el))})
 const norm=s=>s.replace(/Sylvain/ig,"Silvain").normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-$('#search').oninput=()=>$('#people').innerHTML=P.map((p,i)=>norm(name(i)).includes(norm($('#search').value))?'<button class="row" data-person="'+i+'">'+name(i)+' · '+p[2]+'</button>':'').join('')||'Aucune fiche trouvée.'
+$('#search').oninput=()=>$('#people').innerHTML=P.map((p,i)=>p && norm(name(i)).includes(norm($('#search').value))?'<button class="row" data-person="'+i+'">'+name(i)+' · '+p[2]+'</button>':'').join('')||'Aucune fiche trouvée.'
 $('#search').oninput()
 $('#acts').innerHTML=A.map((a,i)=>i===8?'':row(a,i)).join('')+row(A[8],8)
 // Preserve all previous archive IDs, including manually attached personal records.
 const aid=i=>i<9?i:1000+i,pid=i=>i<11?9+i:10000+i
 const targets=[]
 A.forEach((a,i)=>targets[aid(i)]=a[1])
-P.forEach((p,i)=>targets[pid(i)]=name(i)+' · '+p[2])
+P.forEach((p,i)=>{if(p)targets[pid(i)]=name(i)+' · '+p[2]})
+const oldIds={10016:10017,10043:10012,10046:10013}
+const canonical=id=>oldIds[id]??id
 targets.forEach((v,i)=>$('#target').add(new Option(v,i)))
 document.addEventListener('click',e=>{
 const el=e.target.closest('[data-act],[data-person]');if(!el)return
 const act=el.hasAttribute('data-act'),i=Number(act?el.dataset.act:el.dataset.person),a=act?A[i]:P[i],d=$('#detail')
 $('#kind').textContent=act?'État civil':'Fiche individuelle'
 d.innerHTML='<h2>'+(act?a[1]:name(i))+'</h2><small>'+(act?a[0]:a[2])+'</small><p>'+(act?a[2]:a[3])+'</p>'+(act?a[3].map(j=>'<button data-person="'+j+'">'+name(j)+'</button> ').join(''):A.map((v,j)=>v[3].includes(i)?row(v,j):'').join(''))
-if(!act && [12,13,43,46].includes(i)){
- const other=({12:43,13:46,43:12,46:13})[i]
- d.innerHTML+='<button class="row" data-person="'+other+'"><small>Identité à confirmer · comparer les fiches</small><strong>'+name(other)+' · '+P[other][2]+'</strong></button>'
-}
 const id=act?aid(i):pid(i)
 docs.filter(f=>f.id===id).forEach(f=>display(d,f))
 const btn=document.createElement('button');btn.textContent='Mes documents →';btn.onclick=()=>{$('dialog').close();$('nav button:last-child').click();$('#target').value=id};d.append(btn)
@@ -167,8 +788,9 @@ function save(next){try{const tx=db.transaction('files','readwrite');tx.objectSt
 const req=indexedDB.open('famille-renel',1)
 req.onupgradeneeded=()=>req.result.createObjectStore('files')
 req.onerror=()=>message('Stockage local indisponible.')
-req.onsuccess=()=>{db=req.result;const read=db.transaction('files').objectStore('files').get('docs');read.onsuccess=()=>{docs=read.result||[];render()}}
+req.onsuccess=()=>{db=req.result;const read=db.transaction('files').objectStore('files').get('docs');read.onsuccess=()=>{docs=(read.result||[]).map(f=>({...f,id:canonical(f.id)}));render()}}
 function merge(items){
+if(Array.isArray(items))items=items.map(f=>({...f,id:Number.isInteger(f.id)?canonical(f.id):f.id}))
 if(!Array.isArray(items)||!items.every(f=>f&&Number.isInteger(f.id)&&f.id>=0&&Object.hasOwn(targets,f.id)&&typeof f.name==='string'&&typeof f.data==='string'&&/^data:(image\/(webp|jpeg|png)|application\/pdf);base64,[A-Za-z0-9+/]+=*$/.test(f.data)))throw Error()
 const next=docs.slice();for(const f of items)if(!next.some(g=>g.id===f.id&&g.data===f.data))next.push(f);save(next)
 }
