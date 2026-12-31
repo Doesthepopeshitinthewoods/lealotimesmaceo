@@ -6,7 +6,7 @@
 @media(max-width:670px){main{padding:24px 3%}.generation{gap:8px}.generation:first-child{flex-direction:column}.pair{max-width:100%;width:100%}.tree{padding:12px 2%}.fork{width:calc(50% + 4px)}.up{display:none}#r:before,#s:before{display:block;width:100%;font-size:12px;color:#80584a}#r:before{content:"Parents d’Auguste Camille"}#s:before{content:"Parents de Marguerite Adeline"}#r,#s{flex-wrap:wrap}.person{font-size:13px}.person b{font-size:16px}.generation:last-child .pair{display:block;max-width:50%}.generation:last-child .pair button.person{width:100%;border:1px solid #d6cec3;border-radius:6px}.generation:last-child .pair button+button{margin-top:6px}.generation:last-child{align-items:flex-start}nav{gap:14px;font-size:14px}header strong{font-size:16px}}
 #foyers .generation:last-child{flex-wrap:wrap}#foyers .generation:last-child button{flex:1 1 130px}
 @media(max-width:670px){#fp:before,#ap:before,#anc1:before,#anc2:before,#louis:before,#dard:before{display:block;width:100%;font-size:12px;color:#80584a}#fp:before{content:"Parents du François né en 1835"}#ap:before{content:"Parents de l’Apolline née en 1841"}#anc1:before{content:"Parents de Louis"}#anc2:before{content:"Parents de Marguerite"}#louis:before{content:"Parents de Nicolas Innocent"}#dard:before{content:"Parents de Marie Anne"}#fp,#ap,#anc1,#anc2,#louis,#dard{flex-wrap:wrap}}
-#siblings,#fratrie{flex-wrap:wrap}#siblings button,#fratrie button{flex:1 1 124px}#jules{max-width:230px;margin:auto}.jump a{color:#830d19}#lille,#lorraine,#autres{scroll-margin:20px}
+#autresEp,#siblings,#fratrie{flex-wrap:wrap}#autresEp button,#siblings button,#fratrie button{flex:1 1 124px}#jules{max-width:230px;margin:auto}.jump a{color:#830d19}#lille,#lorraine,#autres{scroll-margin:20px}
 @media(max-width:670px){#gis,#hen{flex-wrap:wrap}#gis:before,#hen:before{display:block;width:100%;font-size:12px;color:#80584a}#gis:before{content:"Parents d’Henri Jean Baptiste"}#hen:before{content:"Parents d’Henriette Victoire"}}
 @media(max-width:670px){#robertParents,#aliceParents{flex-wrap:wrap}#robertParents:before,#aliceParents:before{display:block;width:100%;font-size:12px;color:#80584a}#robertParents:before{content:"Parents de Robert · acte"}#aliceParents:before{content:"Parents d’Alice · Heredis"}#union1918+p+.tree .generation:nth-child(2){display:none}}</style></head>
 <body><header><div><strong>Blog de l’intranquilité</strong><a href="index.html">← Accueil</a></div></header>
@@ -31,6 +31,7 @@
 <div class="line"></div><div class="fork"></div>
 <div class="generation"><div class="pair" id="b"></div><div class="pair" id="c"></div></div>
 </div>
+<details><summary>Marguerite Davrainville et ses parents</summary><div class="tree"><div class="generation"><div class="pair" id="dav"></div></div></div><p>Marguerite Davrainville meurt le 26 janvier 1898. Le lendemain meurt sa belle-fille, Marguerite Adeline Silvain. Les deux actes se suivent dans le registre.</p><button class="row" data-act="68">Acte n° 3 · Marguerite Davrainville →</button><button class="row" data-act="5">Acte n° 4 · Marguerite Adeline Silvain →</button></details>
 <h2>Berthe, Jules et leurs enfants</h2><p>Le 4 juillet 1895, à Gondreville, Berthe Louise Virginie Renel épouse Jules Nicolas. Le premier extrait se termine par « par le Conseil ». Le suivant reprend par « d’administration du sixième régiment de hussards ». Cette phrase relie la présentation de Jules à celle de Berthe.</p>
 <div class="tree"><div class="generation"><div class="pair" id="jp"></div></div><div class="line"></div><div class="generation"><div class="pair" id="jb"></div></div><div class="line"></div><button class="event" data-act="3">Mariage Nicolas × Renel · 4 juillet 1895</button><div class="line"></div><div class="fork"></div><div class="generation" id="enfants"></div><button class="event" data-act="49">Alice Marie · filiation selon Heredis</button></div>
 <h2>La branche Henry</h2><p>Le mariage du 5 février 1902 nomme aussi les parents de Claire.</p>
@@ -47,7 +48,7 @@
 <p>Marie Catherine et Marguerite sont vraisemblablement jumelles. Leurs actes de décès indiquent deux jours le 24 décembre 1831 et quatre jours le 26 décembre. Les deux dates ramènent au 22 décembre.</p>
 <h2>Le mariage de François et d’Apolline</h2>
 <div class="tree"><div class="generation"><div class="pair" id="fp"></div><div class="pair" id="ap"></div></div><div class="line"></div><div class="generation"><div class="pair" id="candidats"></div></div><div class="line"></div><button class="event" data-act="29">Nicolas × Bourgne · 5 mai 1863 à Gye</button><div class="line"></div><div class="generation" id="jules"></div></div>
-<h2 id="lille">Lille · Les Gisdal, Hendront et Luchez</h2>
+<button class="row" data-act="69">Décès de Marie Anne Dardaine · 1896 →</button><h2 id="lille">Lille · Les Gisdal, Hendront et Luchez</h2>
 <p>Deux générations de mariages permettent de remonter de Lucia Léonie à ses arrière-grands-parents paternels. Son frère Robert épouse Alice Nicolas en Lorraine.</p>
 <div class="tree">
 <div class="generation"><div class="pair" id="gis"></div><div class="pair" id="hen"></div></div>
@@ -58,6 +59,11 @@
 <div class="line"></div><div class="generation"><div class="pair" id="lucia" style="gap:12px;max-width:100%"></div></div></div>
 <h3>Deux dates pour une naissance</h3><p>Lucia naît le 23 décembre 1883. Le médecin déclare sa naissance le 25, date reprise dans les tables. La mention en marge de l’acte n° 6388 et le mariage de 1885 identifient les mêmes parents.</p>
 <button class="row" data-act="38">Consulter la naissance de Lucia et ses mentions marginales →</button>
+<h3>Les remariages de deux générations de Gisdal</h3>
+<p>Après la mort de Charlotte Gossart, Henri Joseph épouse Marie Catherine Joseph Goudement. Son acte de décès nomme les deux femmes.</p>
+<div class="tree"><div class="generation"><div class="pair" id="second"></div></div></div><button class="row" data-act="63">Décès d’Henri Joseph →</button>
+<p>Henri Jean Baptiste, fils d’Henri Joseph et de Charlotte Gossart, se marie trois fois. Son acte de décès donne l’ordre des unions.</p>
+<div class="tree"><div class="generation" id="autresEp"></div></div><button class="row" data-act="64">Décès d’Henri Jean Baptiste · 16 janvier 1890 →</button>
 <h3>Deux fils du couple Gisdal–Hendront</h3>
 <div class="tree"><div class="generation" id="sons"></div></div>
 <button class="row" data-act="57">Naissance de Pierre Désiré Joseph · 1863 →</button>
@@ -91,13 +97,13 @@ const P=[
   "Charles Clément",
   "Renel",
   "",
-  "Père d’Auguste Camille. Il déclare aussi le décès de son fils."
+  "Père d’Auguste Camille. Il déclare aussi le décès de son fils. Il déclare le décès de son épouse en 1898."
  ],
  [
   "Marguerite",
-  "Dor…",
-  "à préciser",
-  "Mère d’Auguste Camille. La fin de son nom est difficile à lire dans les deux extraits."
+  "Davrainville",
+  "vers 1824 – 1898",
+  "Épouse de Charles Clément Renel. Elle meurt à Gondreville le 26 janvier, un jour avant sa belle-fille Marguerite Adeline Silvain."
  ],
  [
   "Louis",
@@ -193,8 +199,8 @@ const P=[
  [
   "Marie Anne",
   "Dardaine",
-  "née en 1808",
-  "Fille de Nicolas Dardaine et de Catherine. Son mariage renvoie à une inscription du 23 janvier 1808 à Gondreville. Veuve en 1836, elle assiste au mariage de François en 1863."
+  "1808 – 1896",
+  "Veuve de Nicolas Innocent Nicolas, elle meurt le 6 juin 1896 à Gondreville. Son fils François déclare le décès. Le mariage renvoie au 23 janvier 1808, le fichier familial au 28 janvier. Le prénom de sa mère varie selon les lectures."
  ],
  [
   "Nicolas",
@@ -253,14 +259,14 @@ const P=[
  [
   "Henri Joseph",
   "Gisdal",
-  "né en février 1786 ?",
-  "Six actes de naissance de 1814 à 1826 le citent avec Charlotte Joseph Gossart. Il est présent au mariage de leur fils Henri Jean Baptiste en 1842. L’extrait de son mariage semble indiquer le 3 février 1786 à Lille. L’année est à vérifier."
+  "1786 – 1844",
+  "Né le 3 février 1786 selon son mariage et Heredis. Ouvrier fileur, il épouse Charlotte Joseph Gossart puis Marie Catherine Joseph Goudement. Son décès nomme ses deux épouses et ses parents. Le 20 mai 1844 vient de la sauvegarde familiale, la date en tête du registre étant coupée."
  ],
  [
   "Charlotte Joseph",
   "Gossart",
   "née le 5 février 1784",
-  "Dentellière née à Lille. Le nom Gossart est aussi transcrit Goffart dans le titre du fichier. Présente au mariage de Joséphine en 1837, elle est décédée avant janvier 1842."
+  "Dentellière née à Lille. Le nom Gossart est aussi transcrit Goffart dans le titre du fichier. Présente au mariage de Joséphine en 1837, elle est décédée avant janvier 1842. Heredis donne le 1er mars 1841 pour son décès et le 5 janvier 1784 pour sa naissance, contre le 5 février dans le mariage."
  ],
  [
   "Henriette Adolphine",
@@ -278,14 +284,14 @@ const P=[
  [
   "Jean Baptiste Joseph",
   "Gisdal",
-  "Lille",
-  "Père de Hyacinthe Catherine et de Désiré Victor, né à Lille comme son épouse. Veuf de Catherine Marie Joseph, il se remarie en 1831 avec Marie Charlotte Joseph Hanot."
+  "mort le 6 avril 1862",
+  "Père de Hyacinthe Catherine et de Désiré Victor, né à Lille comme son épouse. Veuf de Catherine Marie Joseph, il se remarie en 1831 avec Marie Charlotte Joseph Hanot. Fileur, il meurt à Lille à 76 ans. Le décès nomme ses deux épouses et ses parents."
  ],
  [
   "Catherine Marie Joseph",
-  "Desmette ?",
+  "Desmette",
   "Lille",
-  "Mère de Hyacinthe Catherine et de Désiré Victor. Le patronyme semble écrit Delmette ou Desmette. Citée comme défunte lors du remariage de son époux en 1831."
+  "Première épouse de Jean Baptiste Joseph, mère de Hyacinthe Catherine et Désiré Victor. La graphie Desmette apparaît dans le décès de son mari."
  ],
  [
   "Hyacinthe Catherine",
@@ -353,13 +359,13 @@ const P=[
   "Nicolas",
   "Dardaine",
   "grand-père maternel",
-  "Époux de Catherine et père de Marie Anne. Témoin de plusieurs naissances, il déclare aussi le décès de Marie Catherine avec le père de l’enfant."
+  "Père de Marie Anne. Témoin de plusieurs naissances, il déclare aussi le décès de Marie Catherine avec le père de l’enfant."
  ],
  [
-  "Catherine",
-  "Nom à préciser",
+  "Christine ou Catherine",
+  "Nom à vérifier",
   "Gondreville",
-  "Épouse de Nicolas Dardaine. Le mariage de leur fille Marie Anne les mentionne tous les deux."
+  "Le décès de Marie Anne semble donner Christine, alors que le mariage avait été lu Catherine. Vérifier la naissance de 1808."
  ],
  [
   "Nicolas",
@@ -406,8 +412,8 @@ const P=[
  [
   "Henri Jean Baptiste",
   "Gisdal",
-  "né le 21 janvier 1822",
-  "Né à Lille à 16 h. La date de janvier concorde avec le mariage de 1842. Le fichier familial indique le 22 février 1822. Garçon de magasin lors de son mariage en janvier 1842. Son père Henri Joseph est présent. Il est ensuite cité comme époux d’Henriette Victoire et père de Pierre Désiré Joseph."
+  "1822 – 1890",
+  "Né le 21 janvier 1822 à Lille à 16 h. Le mariage confirme janvier, contre le 22 février dans Heredis. Garçon de magasin en 1842 puis fileur. Son décès le 16 janvier 1890 cite trois épouses successives."
  ],
  [
   "Henriette Victoire",
@@ -485,7 +491,7 @@ const P=[
   "Marie Catherine Joseph",
   "Goudement",
   "morte en 1859",
-  "Dentellière à Lille. L’acte de décès la donne âgée de 71 ans, ce qui ne concorde pas avec la lecture de 1783 dans le mariage. Les graphies Goudemant et Goudemand sont aussi à rechercher."
+  "Dentellière à Lille. L’acte de décès la donne âgée de 71 ans, ce qui ne concorde pas avec la lecture de 1783 dans le mariage. Les graphies Goudemant et Goudemand sont aussi à rechercher. Le décès de son second mari permet de le rattacher à la famille Gisdal–Gossart."
  ],
  [
   "Henri",
@@ -535,12 +541,7 @@ const P=[
   "premier époux",
   "Premier époux de Marie Catherine Joseph Goudement. Lecture du patronyme à confirmer."
  ],
- [
-  "Henri Joseph",
-  "Gisdal",
-  "deuxième époux",
-  "Deuxième époux de Marie Catherine Joseph Goudement. Il pourrait s’agir du père d’Henri Jean Baptiste. Le mariage de ce couple est nécessaire pour les identifier avec certitude."
- ],
+ null,
  [
   "Stéphanie Louise Marie Anne",
   "Pilot",
@@ -562,8 +563,8 @@ const P=[
  [
   "Jean Baptiste Aimable Joseph",
   "Gisdal",
-  "né en 1809",
-  "Fils de François Joseph Gisdal et de Joseph Desmette, selon la lecture du mariage. Henri Gisdal est cité comme oncle."
+  "1809 – 1838",
+  "Fils de François Joseph Gisdal et de Joseph Desmette, selon la lecture du mariage. Henri Gisdal est cité comme oncle. Le décès de 1838 cite Stéphanie Louise Marie Anne Pilot. La date exacte du décès manque sur la vue."
  ],
  [
   "François Joseph",
@@ -577,12 +578,7 @@ const P=[
   "Lille",
   "Mère du marié, déjà décédée en 1833. Prénoms et patronyme à vérifier."
  ],
- [
-  "Antoine Joseph",
-  "Gisdal",
-  "date à préciser",
-  "L’extrait de décès cite Lille et un décès à l’hôpital général. Le haut de la page manque."
- ],
+ null,
  [
   "Vilmar Joseph",
   "Luchez",
@@ -694,14 +690,14 @@ const P=[
  [
   "Antoine Joseph",
   "Gisdal",
-  "Lille · rue Saint-Sauveur",
-  "Père d’Henri Joseph. Le fragment de décès d’un Antoine Joseph ne permet pas de confirmer qu’il s’agit du même homme."
+  "vers 1752 – 1824",
+  "Natif de Lille, veuf de Marie Angélique Joseph Carlier. Le décès à 72 ans et la filiation indiquée par Heredis concordent avec les actes de son fils Henri Joseph."
  ],
  [
   "Angélique Joseph",
-  "Cartier ?",
-  "Lille",
-  "Mère d’Henri Joseph Gisdal. Le patronyme reste à vérifier sur le registre."
+  "Carlier",
+  "morte avant 1824",
+  "Également appelée Marie Angélique Joseph dans le décès de son mari. Le décès de son fils confirme le nom Carlier. Heredis indique 1817, mais l’acte d’Eugénie Carlier concerne une enfant."
  ],
  [
   "Joachim Joseph",
@@ -719,7 +715,7 @@ const P=[
   "Marie Charlotte Joseph",
   "Hanot",
   "née en 1793",
-  "Journalière, née le 25 septembre 1793 selon son mariage. La commune du Pas-de-Calais reste à vérifier."
+  "Journalière, née le 25 septembre 1793 selon son mariage. Le décès de son époux précise Warlus, dans le Pas-de-Calais."
  ],
  [
   "Aimable Joseph",
@@ -728,10 +724,10 @@ const P=[
   "Père de Jean Baptiste Joseph, cité dans le mariage avec Marie Charlotte Joseph Hanot."
  ],
  [
-  "Catherine",
-  "Nom à préciser",
-  "morte avant avril 1831",
-  "Mère de Jean Baptiste Joseph. Le nom de famille est difficile à lire."
+  "Thérèse",
+  "Dion",
+  "morte avant 1831",
+  "Le décès de Jean Baptiste Joseph nomme sa mère Thérèse Dion. Cette lecture corrige celle du fragment de mariage."
  ],
  [
   "Bernard",
@@ -756,6 +752,48 @@ const P=[
   "Nom à préciser",
   "morte avant septembre 1837",
   "Mère d’Henri Désiré Joseph, décédée à Lille. Son nom reste à vérifier sur le registre."
+ ],
+ [
+  "Octavie Joseph",
+  "Nom à vérifier",
+  "morte avant 1890",
+  "Deuxième épouse d’Henri Jean Baptiste Gisdal, citée dans son décès."
+ ],
+ [
+  "Émilie Sophie",
+  "Laheyne ?",
+  "Lille · 1890",
+  "Troisième épouse d’Henri Jean Baptiste Gisdal. Le premier prénom éventuel et le patronyme restent à confirmer par le mariage."
+ ],
+ [
+  "Eugénie Joseph",
+  "Carlier",
+  "5 ans en 1817",
+  "Enfant née à Lille. Aucun lien établi avec Angélique Joseph Carlier."
+ ],
+ [
+  "Barnabé Joseph",
+  "Carlier",
+  "Lille · 1817",
+  "Père d’Eugénie et premier déclarant de son décès."
+ ],
+ [
+  "Adélaïde Joseph",
+  "Nom à vérifier",
+  "Lille · 1817",
+  "Mère d’Eugénie Joseph Carlier."
+ ],
+ [
+  "Nicolas",
+  "Davrainville",
+  "mort avant 1898",
+  "Père de Marguerite selon la lecture de son décès."
+ ],
+ [
+  "Catherine",
+  "Nom à vérifier",
+  "morte avant 1898",
+  "Mère de Marguerite Davrainville selon son acte de décès."
  ]
 ]
 const A=[
@@ -1228,7 +1266,7 @@ const A=[
    75,
    76,
    77,
-   78,
+   28,
    68
   ]
  ],
@@ -1256,11 +1294,12 @@ const A=[
   ]
  ],
  [
-  "Date absente · Lille",
+  "Septembre 1824 · Lille",
   "Décès d’Antoine Joseph Gisdal",
-  "Fragment classé initialement avec les vues Pilot. Il mentionne un veuf décédé à l’hôpital général. La date manque.",
+  "Le début et le fragment classé avec les vues Pilot se recouvrent. La déclaration semble datée du 16 septembre pour un décès la veille à l’hôpital général. Le défunt, âgé de 72 ans, est veuf de Marie Angélique Joseph Carlier.",
   [
-   85
+   104,
+   105
   ]
  ],
  [
@@ -1426,7 +1465,7 @@ const A=[
  [
   "6 avril 1831 · Lille",
   "Mariage de Jean Baptiste Joseph Gisdal et Marie Charlotte Joseph Hanot",
-  "Acte n° 117. Le marié est veuf de Catherine Marie Joseph, dont le patronyme semble être Desmette. Cette mention relie le mariage aux naissances de Hyacinthe Catherine et de Désiré Victor. Les témoins Alexandre et Henri Gisdal sont dits cousins du marié.",
+  "Acte n° 117. Le marié est veuf de Catherine Marie Joseph, nommée Desmette dans le décès de 1862. Cette mention relie le mariage aux naissances de Hyacinthe Catherine et de Désiré Victor. Les témoins Alexandre et Henri Gisdal sont dits cousins du marié.",
   [
    33,
    108,
@@ -1436,13 +1475,103 @@ const A=[
    111,
    112
   ]
+ ],
+ [
+  "1844 selon Heredis · Lille",
+  "Décès d’Henri Joseph Gisdal",
+  "Ouvrier fileur de 58 ans, il est veuf de Charlotte Joseph Gossart et époux de Marie Catherine Joseph Goudement. Ses parents sont Antoine Joseph Gisdal et Angélique Joseph Carlier. La date du 20 mai 1844 reste à vérifier sur la page complète.",
+  [
+   28,
+   29,
+   69,
+   104,
+   105
+  ]
+ ],
+ [
+  "16 janvier 1890 · Lille",
+  "Décès d’Henri Jean Baptiste Gisdal",
+  "Le texte nomme ses parents et trois épouses successives. Il meurt quai de la Basse-Deûle, cinq jours avant son 68ᵉ anniversaire. L’acte indique 68 ans. Les noms des deux dernières épouses demandent une vérification.",
+  [
+   56,
+   28,
+   29,
+   57,
+   115,
+   116
+  ]
+ ],
+ [
+  "6 avril 1862 · Lille",
+  "Décès de Jean Baptiste Joseph Gisdal",
+  "Acte n° 1260 du 7 avril. Deux infirmiers déclarent un décès survenu la veille à 11 h. Le défunt, domicilié 20 rue des Tanneurs, était veuf de Catherine Marie Joseph Desmette et époux de Marie Charlotte Hanot, née à Warlus.",
+  [
+   33,
+   34,
+   108,
+   109,
+   110
+  ]
+ ],
+ [
+  "1838 · Lille",
+  "Décès de Jean Baptiste Aimable Joseph Gisdal",
+  "L’extrait cite le métier de fileur et son épouse Stéphanie Louise Marie Anne Pilot. La fin de la déclaration manque.",
+  [
+   82,
+   79
+  ]
+ ],
+ [
+  "19 novembre 1817 · Lille",
+  "Déclaration du décès d’Eugénie Joseph Carlier",
+  "L’extrait nomme ses parents et lui donne cinq ans. Il ne justifie pas de dater le décès d’Angélique Joseph Carlier.",
+  [
+   117,
+   118,
+   119
+  ]
+ ],
+ [
+  "26 janvier 1898 · Gondreville",
+  "Décès de Marguerite Davrainville",
+  "Acte n° 3. Charles Clément Renel déclare le décès de son épouse âgée de 74 ans. Le patronyme est aussi inscrit en marge.",
+  [
+   1,
+   0,
+   120,
+   121
+  ]
+ ],
+ [
+  "6 juin 1896 · Gondreville",
+  "Décès de Marie Anne Dardaine",
+  "Acte n° 17 du 7 juin. François Nicolas, son fils, déclare que sa mère est morte la veille à 23 h, à 88 ans. Elle était veuve de Nicolas Innocent Nicolas.",
+  [
+   18,
+   17,
+   12,
+   47,
+   48
+  ]
+ ],
+ [
+  "Source familiale · lien à vérifier",
+  "Alexandre Benjamin Joseph et Henri Joseph Gisdal",
+  "La sauvegarde GISDAL.bak donne les mêmes parents aux deux hommes. Un oncle Alexandre est témoin en 1814. Sa naissance ou son mariage permettrait de vérifier cette identification.",
+  [
+   36,
+   28,
+   104,
+   105
+  ]
  ]
 ]
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],name=i=>P[i].slice(0,2).join(' '),person=i=>'<button class="person" data-person="'+i+'">'+P[i][0]+'<b>'+P[i][1]+'</b><small>'+P[i][2]+'</small></button>',row=(a,i)=>'<button class="row" data-act="'+i+'"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></button>'
-for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11],sibparents:[28,29],sons:[96,60],rosa:[98,99],alfred:[96,97],gruson:[88,100],gisanc:[104,105],gosanc:[106,107],duv1:[88,65],duv2:[89,101],duvp:[66,67],duvh:[102,103],grp:[113,114],hanot:[33,108],hanp:[111,112],jbp:[109,110],gis:[28,29],hen:[58,59],gh:[56,57],gl:[60,61],lucia:[62,73],ra:[73,74],robertParents:[60,61],aliceParents:[11,6]}))$('#'+id).innerHTML=ids.map(person).join('')
+for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11],sibparents:[28,29],sons:[96,60],rosa:[98,99],alfred:[96,97],dav:[120,121],autresEp:[57,115,116],second:[28,69],gruson:[88,100],gisanc:[104,105],gosanc:[106,107],duv1:[88,65],duv2:[89,101],duvp:[66,67],duvh:[102,103],grp:[113,114],hanot:[33,108],hanp:[111,112],jbp:[109,110],gis:[28,29],hen:[58,59],gh:[56,57],gl:[60,61],lucia:[62,73],ra:[73,74],robertParents:[60,61],aliceParents:[11,6]}))$('#'+id).innerHTML=ids.map(person).join('')
 $('#siblings').innerHTML=[30,31,88,56,89,90].map(person).join('')
 for(const [title,parents,children] of [
-['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · 1846',[25,26],[27]],['Lille · Famille Pilot',[80,81],[79]],['Lille · Marié de 1833',[83,84],[82]],['Lille · Famille Goudement',[75,76],[69]],['Lille · Parents d’Antoine Lecocq',[71,72],[68]],['Lille · Enfants d’Alexandre Benjamin Joseph',[36,37],[38,92]],['Lille · Enfants de Jean Baptiste Joseph',[33,34],[35,91]],['Lille · Parents de Julien Désiré',[93,94],[95]]]){
+['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · 1846',[25,26],[27]],['Lille · Famille Carlier en 1817',[118,119],[117]],['Lille · Famille Pilot',[80,81],[79]],['Lille · Marié de 1833',[83,84],[82]],['Lille · Famille Goudement',[75,76],[69]],['Lille · Parents d’Antoine Lecocq',[71,72],[68]],['Lille · Enfants d’Alexandre Benjamin Joseph',[36,37],[38,92]],['Lille · Enfants de Jean Baptiste Joseph',[33,34],[35,91]],['Lille · Parents de Julien Désiré',[93,94],[95]]]){
 $('#foyers').innerHTML+='<details><summary>'+title+'</summary><div class="tree"><div class="generation"><div class="pair">'+parents.map(person).join('')+'</div></div><div class="line"></div><small>Enfant'+(children.length>1?'s':'')+'</small><div class="generation">'+children.map(person).join('')+'</div></div></details>'
 }
 if(['#union1918','#lille','#lorraine','#autres'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView())
@@ -1450,14 +1579,14 @@ all('nav button').forEach((el,i)=>el.onclick=()=>{all('section').forEach((s,j)=>
 const norm=s=>s.replace(/Sylvain/ig,"Silvain").normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 $('#search').oninput=()=>$('#people').innerHTML=P.map((p,i)=>p && norm(name(i)+(i===62?" Gisdal":"")).includes(norm($('#search').value))?'<button class="row" data-person="'+i+'">'+name(i)+' · '+p[2]+'</button>':'').join('')||'Aucune fiche trouvée.'
 $('#search').oninput()
-const north=[60,61,62,47,59,57,58,51,52,53,54,55,56,42,43,44,45,46,48,35,36,37,38,39,40,41,15,16,17,18,19]
-$('#acts').innerHTML='<h3>Fichier familial</h3>'+row(A[49],49)+row(A[50],50)+'<h3>Lille et le Nord</h3>'+north.map(i=>row(A[i],i)).join('')+'<h3>Lorraine</h3>'+A.map((a,i)=>i===8||i>=49||north.includes(i)?'':row(a,i)).join('')+row(A[8],8)
+const north=[63,64,65,66,67,60,61,62,47,59,57,58,51,52,53,54,55,56,42,43,44,45,46,48,35,36,37,38,39,40,41,15,16,17,18,19]
+$('#acts').innerHTML='<h3>Fichier familial</h3>'+row(A[49],49)+row(A[50],50)+row(A[70],70)+'<h3>Lille et le Nord</h3>'+north.map(i=>row(A[i],i)).join('')+'<h3>Lorraine</h3>'+A.map((a,i)=>i===8||(i>=49&&i!==68&&i!==69)||north.includes(i)?'':row(a,i)).join('')+row(A[8],8)
 // Preserve all previous archive IDs, including manually attached personal records.
 const aid=i=>i<9?i:1000+i,pid=i=>i<11?9+i:10000+i
 const targets=[]
 A.forEach((a,i)=>targets[aid(i)]=a[1])
 P.forEach((p,i)=>{if(p)targets[pid(i)]=name(i)+' · '+p[2]})
-const oldIds={10032:10056,10016:10017,10043:10012,10046:10013}
+const oldIds={10078:10028,10085:10104,10032:10056,10016:10017,10043:10012,10046:10013}
 const canonical=id=>oldIds[id]??id
 targets.forEach((v,i)=>$('#target').add(new Option(v,i)))
 document.addEventListener('click',e=>{
