@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Famille · Blog de l'intranquilité</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#292522;background:#fcfaf6;font:15px/1.55 system-ui,sans-serif}header{background:#830d19;color:white}header div,main{max-width:1060px;margin:auto;padding:17px 5%}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit}header a{text-decoration:none}header strong{font: bold 20px Georgia}main{padding-top:38px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:10px 0}h1{font-size:clamp(44px,7vw,68px)}h2{font-size:29px}small,.tag{color:#80584a;font-size:12px}.tag{letter-spacing:2px;text-transform:uppercase;font-weight:bold}p{margin:8px 0 18px;color:#665d56}nav{display:flex;gap:20px;margin:26px 0;border-bottom:1px solid #d6cec3}button,input,select{font:inherit;color:inherit;max-width:100%;padding:9px 13px;border:1px solid #d6cec3;border-radius:6px;background:white}button{cursor:pointer}button:hover,button:focus-visible{border-color:#890e20;color:#890e20;background:#fff8f4}nav button{background:none;border:none;padding:10px 0;border-radius:0;border-bottom:3px solid transparent}nav button.active{border-color:#890e20;color:#890e20;font-weight:bold}.tree{text-align:center;background:radial-gradient(#d7cebe77 0.8px,transparent 1px) 0 0/14px 14px;padding:24px 2%;border:1px solid #e4dacb;border-radius:10px;margin:15px 0 26px}.pair,.generation{display:flex;justify-content:center;position:relative;gap:16px}.pair{flex:1;max-width:49%;gap:0}.person{flex:1;position:relative;padding:14px 5px;line-height:1.3;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 6px #39241209}.person b{display:block;font: bold 19px Georgia;color:#800d19;margin:5px 0}.pair .person:first-child{border-radius:7px 0 0 7px}.pair .person+.person{border-radius:0 7px 7px 0;border-left:0}.line{width:1px;height:24px;background:#a18367;margin:auto}.fork{width:calc(50% + 8px);height:18px;border:1px solid #a18367;border-bottom:none;margin:auto}.up{transform:rotate(180deg)}.event{color:#82101c;border:1px solid #dcc9ba;background:#fff7eb;font-size:13px;border-radius:30px}.row{display:block;width:100%;text-align:left;padding:15px;margin:8px 0;overflow-wrap:anywhere}.row strong{display:block;font:20px Georgia;margin:4px 0}dialog{border:none;border-radius:12px;padding:26px;color:inherit;width:min(710px,95vw);max-height:90dvh}dialog::backdrop{background:#22191088}footer{margin-top:30px;border-top:1px solid #ddd0bc;padding:22px 0}.primary{background:#830d19;color:white}label{display:block;margin:14px 0}select,input{display:block;width:100%;margin-top:5px}img{width:100%;display:block;margin:12px auto}summary{cursor:pointer}#status{color:#82101c}details{margin:12px 0;overflow-wrap:anywhere}
+@media(max-width:670px){main{padding:24px 3%}.generation{gap:8px}.generation:first-child{flex-direction:column}.pair{max-width:100%;width:100%}.tree{padding:12px 2%}.fork{width:calc(50% + 4px)}.up{display:none}#r:before,#s:before{display:block;width:100%;font-size:12px;color:#80584a}#r:before{content:"Parents d’Auguste Camille"}#s:before{content:"Parents de Marguerite Adeline"}#r,#s{flex-wrap:wrap}.person{font-size:13px}.person b{font-size:16px}.generation:last-child .pair{display:block;max-width:50%}.generation:last-child .pair button.person{width:100%;border:1px solid #d6cec3;border-radius:6px}.generation:last-child .pair button+button{margin-top:6px}.generation:last-child{align-items:flex-start}nav{gap:14px;font-size:14px}header strong{font-size:16px}}
+</style></head>
+<body><header><div><strong>Blog de l’intranquilité</strong><a href="index.html">← Accueil</a></div></header>
+<main><div class="tag">Généalogie · Meurthe-et-Moselle</div><h1>Famille</h1>
+<p>À Gondreville, deux actes de naissance à un an d’intervalle permettent de retrouver une sœur et son frère, Berthe et Charles Renel.</p>
+<nav><button class="active">Arbre</button><button>Personnes</button><button>Actes</button><button>Mes documents</button></nav>
+<section>
+<h2>Les Renel et les Silvain</h2><p>Choisissez un nom pour consulter sa fiche et les actes qui établissent les liens.</p>
+<div class="tree">
+<div class="generation"><div class="pair" id="r"></div><div class="pair" id="s"></div></div>
+<div class="fork up"></div><div class="line"></div>
+<div class="generation"><div class="pair" id="parents"></div></div>
+<div class="line"></div><button class="event" data-act="0">Mariage · 2 mars 1875</button>
+<div class="line"></div><div class="fork"></div>
+<div class="generation"><div class="pair" id="b"></div><div class="pair" id="c"></div></div>
+</div>
+<h2>La branche Henry</h2><p>Le mariage du 5 février 1902 nomme aussi les parents de Claire.</p>
+<div class="tree"><div class="generation"><div class="pair" id="h"></div></div><div class="line"></div><div class="generation"><div class="pair" id="ch"></div></div><div class="line"></div><button class="event" data-act="6">Mariage Renel × Henry · 1902</button></div>
+<h2>À rechercher</h2><p>Le début du mariage de Berthe permettrait d’identifier son époux. Pour poursuivre jusqu’à aujourd’hui, il reste à retrouver les actes qui relient la génération suivante à ces deux foyers.</p>
+</section>
+<section hidden><h2>Répertoire</h2><label>Rechercher une personne<input id="search" type="search" placeholder="Nom ou prénom"></label><div id="people"></div></section>
+<section hidden><h2>Registre des actes</h2><p>Les extraits d’un même acte sont réunis. Les dates incertaines restent à vérifier sur les registres.</p><div id="acts"></div></section>
+<section hidden><h2>Mes documents</h2><p>Importez une sauvegarde ou rattachez une image ou un PDF à une fiche. Les pièces restent dans ce navigateur sur cet appareil. Toute personne utilisant ce profil peut les consulter. Effacer les données du site les supprimera.</p>
+<div class="bar"><button class="primary" id="restore">Importer une sauvegarde</button><input hidden type="file" id="json" accept=".json" style="display:none"><button id="backup">Exporter mes documents</button></div>
+<form id="add"><label>Acte ou personne<select id="target"></select></label><label>Document<input required id="file" type="file" accept="image/webp,image/jpeg,image/png,application/pdf"></label><button>Ajouter au dossier</button></form>
+<p id="status" role="status"></p><div id="files"></div></section>
+<footer><small>Sources · Extraits d’état civil de Meurthe-et-Moselle. Les notices sont publiques. Les reproductions originales restent à usage personnel.</small></footer></main>
+<dialog><div class="bar"><span class="tag" id="kind"></span><button onclick="this.closest('dialog').close()">Fermer ×</button></div><div id="detail"></div></dialog>
+<script>
+const P=[
+['Charles Clément','Renel','','Père d’Auguste Camille. Il déclare aussi le décès de son fils.'],
+['Marguerite','Dor…','à préciser','Mère d’Auguste Camille. La fin de son nom est difficile à lire dans les deux extraits.'],
+['Louis','Silvain','','Père de Marguerite Adeline. Le patronyme est aussi indexé sous la forme Sylvain dans les fichiers familiaux.'],
+['Élisabeth','François','','Mère de Marguerite Adeline. Lecture du patronyme à confirmer.'],
+['Auguste Camille','Renel','1848 – 1897','Cultivateur, né le 25 mars 1848 à Gondreville. Époux de Marguerite Adeline et père de Berthe et Charles. Décédé le 27 mars 1897.'],
+['Marguerite Adeline','Silvain','1850 – 1898','Née le 25 décembre 1850 à Gondreville. Les actes de ses enfants la nomment Marguerite Adeline. La marge de son mariage semble porter « Auguste Adeline ». Décédée le 27 janvier 1898.'],
+['Berthe Louise Virginie','Renel','née en 1876','Née le 10 avril 1876 à Gondreville. Son acte de mariage indique qu’elle a dix-neuf ans.'],
+['Charles Octave Raymond','Renel','né en 1877','Né le 23 mai 1877 à Gondreville. Cultivateur. La mention marginale de son acte de naissance renvoie à son mariage avec Claire.'],
+['Claire Marie Madeleine','Henry','née en 1882','Le mariage indique une naissance le 26 septembre 1882, à Blénod-lès-Toul selon la lecture de l’extrait.'],
+['Joseph Nicolas …','Henry','','Père de Claire, propriétaire. Dernier prénom à vérifier.'],
+['Anne Madeleine','Mol…','à préciser','Mère de Claire. Le patronyme doit être vérifié sur l’original.']
+]
+const A=[
+['1875 · Gondreville','Mariage Renel × Silvain','Acte n° 4 du 2 mars. Les deux futurs époux, leurs dates de naissance et leurs parents figurent sur la première page.',[0,1,2,3,4,5]],
+['1876 · Gondreville','Naissance de Berthe Renel','Acte n° 16 du 10 avril. Auguste Camille déclare la naissance de sa fille et nomme son épouse Marguerite Adeline.',[4,5,6]],
+['1877 · Gondreville','Naissance de Charles Renel','Acte n° 20 du 23 mai. La seconde image agrandit la mention du mariage ajoutée en 1902.',[4,5,7]],
+['Date à vérifier · Gondreville','Mariage de Berthe Renel','Les deux vues reproduisent le même passage. Il confirme la filiation de Berthe. Le début manque et le nom de son époux reste à établir.',[4,5,6]],
+['1897 · Gondreville','Décès d’Auguste Camille Renel','Acte n° 16 dressé le 28 mars pour un décès survenu la veille. Charles Clément, père du défunt, figure parmi les déclarants.',[0,1,4,5]],
+['1898 · Gondreville','Décès de Marguerite Adeline Silvain','Acte n° 4 du 27 janvier. La défunte est dite veuve d’Auguste Camille Renel. Le mariage de Charles confirme la date.',[2,3,4,5]],
+['1902 · 5 février','Mariage Renel × Henry','Acte n° 3. Charles Octave Raymond Renel et Claire Marie Madeleine Henry se marient. Le texte mentionne les décès des parents de Charles et identifie ceux de Claire. Plusieurs vues couvrent les mêmes passages.',[4,5,7,8,9,10]],
+['Branche à rattacher','Mariage Halfon','L’extrait mentionne Marguerite Halfon. Il manque un acte intermédiaire pour établir une parenté avec la branche Renel.',[]],
+['Classement provisoire','Autres documents','Pièces en attente de rattachement.',[]]
+]
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],name=i=>P[i].slice(0,2).join(' '),person=i=>'<button class="person" data-person="'+i+'">'+P[i][0]+'<b>'+P[i][1]+'</b><small>'+P[i][2]+'</small></button>',row=(a,i)=>'<button class="row" data-act="'+i+'"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></button>'
+for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6],c:[7,8],h:[9,10],ch:[8,7]}))$('#'+id).innerHTML=ids.map(person).join('')
+all('nav button').forEach((el,i)=>el.onclick=()=>{all('section').forEach((s,j)=>s.hidden=i!==j);all('nav button').forEach(b=>b.classList.toggle('active',b===el))})
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+$('#search').oninput=()=>$('#people').innerHTML=P.map((p,i)=>norm(name(i)).includes(norm($('#search').value))?'<button class="row" data-person="'+i+'">'+name(i)+' · '+p[2]+'</button>':'').join('')||'Aucune fiche trouvée.'
+$('#search').oninput()
+$('#acts').innerHTML=A.map(row).join('')
+const targets=[...A.map(a=>a[1]),...P.map((_,i)=>name(i))]
+targets.forEach((v,i)=>$('#target').add(new Option(v,i)))
+document.addEventListener('click',e=>{
+const el=e.target.closest('[data-act],[data-person]');if(!el)return
+const act=el.hasAttribute('data-act'),i=Number(act?el.dataset.act:el.dataset.person),a=act?A[i]:P[i],d=$('#detail')
+$('#kind').textContent=act?'État civil':'Fiche individuelle'
+d.innerHTML='<h2>'+(act?a[1]:name(i))+'</h2><small>'+(act?a[0]:a[2])+'</small><p>'+(act?a[2]:a[3])+'</p>'+(act?a[3].map(j=>'<button data-person="'+j+'">'+name(j)+'</button> ').join(''):A.map((v,j)=>v[3].includes(i)?row(v,j):'').join(''))
+const id=act?i:A.length+i
+docs.filter(f=>f.id===id).forEach(f=>display(d,f))
+const btn=document.createElement('button');btn.textContent='Mes documents →';btn.onclick=()=>{$('dialog').close();$('nav button:last-child').click();$('#target').value=id};d.append(btn)
+$('dialog').showModal();$('dialog').scrollTop=0
+})
+let docs=[],db
+const message=t=>$('#status').textContent=t
+function display(parent,f,remove=false){
+const box=document.createElement('details'),title=document.createElement('summary'),link=document.createElement('a')
+title.textContent=(remove?targets[f.id]+' · ':'')+f.name;box.append(title)
+if(f.data.startsWith('data:image/')){const img=new Image();img.src=f.data;img.alt=f.name;box.append(img)}
+link.download=f.name;link.href=f.data;link.textContent='Télécharger';box.append(link)
+if(remove){const del=document.createElement('button');del.textContent='Retirer';del.onclick=()=>{if(confirm('Retirer cette copie du navigateur ?'))save(docs.filter(x=>x!==f))};box.append(' ',del)}
+parent.append(box)
+}
+function render(){const root=$('#files');root.replaceChildren();message(docs.length+' document(s) dans ce navigateur. Pensez à exporter une sauvegarde après vos ajouts.');docs.forEach(f=>display(root,f,true))}
+function save(next){try{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(next,'docs');tx.oncomplete=()=>{docs=next;render()};tx.onabort=()=>message('Enregistrement impossible. Vérifiez l’espace disponible.')}catch{message('Stockage local indisponible.')}}
+const req=indexedDB.open('famille-renel',1)
+req.onupgradeneeded=()=>req.result.createObjectStore('files')
+req.onerror=()=>message('Stockage local indisponible.')
+req.onsuccess=()=>{db=req.result;const read=db.transaction('files').objectStore('files').get('docs');read.onsuccess=()=>{docs=read.result||[];render()}}
+function merge(items){
+if(!Array.isArray(items)||!items.every(f=>f&&Number.isInteger(f.id)&&f.id>=0&&f.id<targets.length&&typeof f.name==='string'&&typeof f.data==='string'&&/^data:(image\/(webp|jpeg|png)|application\/pdf);base64,[A-Za-z0-9+/]+=*$/.test(f.data)))throw Error()
+const next=docs.slice();for(const f of items)if(!next.some(g=>g.id===f.id&&g.data===f.data))next.push(f);save(next)
+}
+$('#restore').onclick=()=>$('#json').click()
+$('#json').onchange=async e=>{try{merge(JSON.parse(await e.target.files[0].text()).documents)}catch{message('Sauvegarde illisible ou incompatible.')}e.target.value=''}
+$('#add').onsubmit=e=>{e.preventDefault();const f=$('#file').files[0],id=Number($('#target').value),reader=new FileReader();reader.onload=()=>{try{merge([{id,name:f.name,data:reader.result}]);$('#file').value=''}catch{message('Formats acceptés : PNG, JPEG, WebP et PDF.')}};reader.readAsDataURL(f)}
+$('#backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({documents:docs})],{type:'application/json'}));a.download='famille-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+</script></body></html>
