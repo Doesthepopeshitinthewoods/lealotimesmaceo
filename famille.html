@@ -58,10 +58,18 @@
 <div class="line"></div><div class="generation"><div class="pair" id="lucia" style="gap:12px;max-width:100%"></div></div></div>
 <h3>Deux dates pour une naissance</h3><p>Lucia naît le 23 décembre 1883. Le médecin déclare sa naissance le 25, date reprise dans les tables. La mention en marge de l’acte n° 6388 et le mariage de 1885 identifient les mêmes parents.</p>
 <button class="row" data-act="38">Consulter la naissance de Lucia et ses mentions marginales →</button>
+<h3>Deux fils du couple Gisdal–Hendront</h3>
+<div class="tree"><div class="generation" id="sons"></div></div>
+<button class="row" data-act="57">Naissance de Pierre Désiré Joseph · 1863 →</button>
+<details><summary>Henri Alfred et Rosa Céline · Lille, 1879</summary>
+<div class="tree"><small>Parents de Rosa Céline</small><div class="generation"><div class="pair" id="rosa"></div></div><div class="line"></div><div class="generation"><div class="pair" id="alfred"></div></div></div>
+<button class="row" data-act="58">Mariage du 22 décembre 1879 →</button></details>
+<p>Au mariage de Pierre en 1885, deux frères témoignent. Alexandre a 29 ans et Henri, 31 ans. Henri Alfred aurait alors 30 ans. L’identité de ce témoin reste à vérifier.</p>
 <h3>Les six enfants retrouvés du couple Gisdal–Gossart</h3>
 <div class="tree"><div class="generation"><div class="pair" id="sibparents"></div></div><div class="line"></div><div class="generation" id="siblings"></div></div>
 <p>La vue complète de janvier 1822 donne les trois prénoms d’Henri Jean Baptiste. Son mariage avec Henriette Victoire Hendront confirme sa naissance le 21 janvier à Lille.</p>
 <button class="row" data-act="18">Consulter la naissance d’Henri Jean Baptiste →</button>
+<details><summary>Joséphine Victoire Gisdal et Henri Désiré Joseph Gruson</summary><div class="generation"><div class="pair" id="gruson"></div></div><button class="row" data-act="59">Consulter les extraits du mariage →</button></details>
 <h2 id="autres">Branches à rattacher</h2>
 <p>Chaque foyer regroupe les parents et les enfants cités dans les actes. Un même nom de famille ne suffit pas à relier deux foyers.</p>
 <div id="foyers"></div><button class="row" data-act="41">Mariage Lecocq × Goudement · 1848</button><button class="row" data-act="43">Les trois mariages de Marie Catherine Joseph Goudement</button><button class="row" data-act="45">Mariage Gisdal × Pilot · 1833</button>
@@ -72,7 +80,7 @@
 <section hidden><h2>Registre des actes</h2><p>Les extraits d’un même acte sont réunis. Les dates incertaines restent à vérifier sur les registres.</p><div id="acts"></div></section>
 <section hidden><h2>Mes documents</h2><p>Importez une sauvegarde ou rattachez une image ou un PDF à une fiche. Les pièces restent dans ce navigateur sur cet appareil. Toute personne utilisant ce profil peut les consulter. Effacer les données du site les supprimera.</p>
 <div class="bar"><button class="primary" id="restore">Importer une sauvegarde</button><input hidden type="file" id="json" accept=".json" style="display:none"><button id="backup">Exporter mes documents</button></div>
-<form id="add"><label>Acte ou personne<select id="target"></select></label><label>Document<input required id="file" type="file" accept="image/webp,image/jpeg,image/png,application/pdf"></label><button>Ajouter au dossier</button></form>
+<form id="add"><label>Acte ou personne<select id="target"></select></label><label>Document<input required id="file" type="file" accept="image/webp,image/jpeg,image/png,image/tiff,application/pdf"></label><button>Ajouter au dossier</button></form>
 <p id="status" role="status"></p><div id="files"></div></section>
 <footer><small>Sources · Extraits d’état civil de Lorraine et de Lille. Les notices sont publiques. Les reproductions originales restent à usage personnel.</small></footer></main>
 <dialog><div class="bar"><span class="tag" id="kind"></span><button onclick="this.closest('dialog').close()">Fermer ×</button></div><div id="detail"></div></dialog>
@@ -404,7 +412,7 @@ const P=[
   "Henriette Victoire",
   "Hendront",
   "1818 – 1867",
-  "Née à Lille le 17 juin 1818 et déclarée le lendemain. Épouse d’Henri Jean Baptiste Gisdal, elle meurt le 18 mars 1867. Certains noms de fichiers omettent le t final. Son mariage la dit couturière."
+  "Née à Lille le 17 juin 1818 et déclarée le lendemain. Épouse d’Henri Jean Baptiste Gisdal, elle meurt le 18 mai 1867. Certains noms de fichiers omettent le t final. Son mariage la dit couturière."
  ],
  [
   "Jean Chrysostome Joseph",
@@ -421,8 +429,8 @@ const P=[
  [
   "Pierre Désiré Joseph",
   "Gisdal",
-  "né en 1863",
-  "Plafonneur à Lille, fils d’Henri Jean Baptiste et d’Henriette Victoire. Son mariage nomme aussi deux de ses frères parmi les témoins."
+  "né le 3 mars 1863",
+  "Né à Lille à cinq heures du matin. Frère d’Henri Alfred, il est plafonneur à Lille, fils d’Henri Jean Baptiste et d’Henriette Victoire. Son mariage nomme aussi deux de ses frères parmi les témoins."
  ],
  [
   "Marie Rosalie Sophie",
@@ -440,7 +448,7 @@ const P=[
   "Henri",
   "Gisdal",
   "31 ans en 1885",
-  "Frère de Pierre et témoin à son mariage. Employé au chemin de fer, comme Alexandre."
+  "Frère de Pierre et témoin à son mariage. Employé au chemin de fer, comme Alexandre. Il pourrait s’agir d’Henri Alfred, qui n’avait toutefois que 30 ans le 4 avril 1885. Le témoin est dit âgé de 31 ans."
  ],
  [
   "Alexandre",
@@ -590,7 +598,7 @@ const P=[
   "Joséphine Victoire",
   "Gisdal",
   "née en 1818",
-  "Née à Lille le 18 octobre à cinq heures du matin."
+  "Née à Lille le 18 octobre à cinq heures du matin. Repasseuse, elle épouse Henri Désiré Joseph Gruson. Ses parents sont présents."
  ],
  [
   "Charlotte Aimée",
@@ -633,6 +641,36 @@ const P=[
   "Gisdal",
   "né en 1837",
   "Son père le reconnaît à la naissance. Une mention en marge signale sa légitimation par le mariage de ses parents."
+ ],
+ [
+  "Henri Alfred",
+  "Gisdal",
+  "né le 22 mai 1854",
+  "Né à Lille selon son mariage. Emballeur, il réside rue Saint-Sauveur à Lille. Son père est présent au mariage."
+ ],
+ [
+  "Rosa Céline",
+  "Cocheteux ?",
+  "née le 10 novembre 1859",
+  "Née à Albert dans la Somme, marchande de légumes à Lille, rue de Paris. La graphie du nom reste à confirmer sur son acte de naissance."
+ ],
+ [
+  "Henry",
+  "Cocheteux ?",
+  "mort en 1868",
+  "Père de Rosa Céline. Le mariage de sa fille situe son décès à Wasquehal le 19 décembre 1868."
+ ],
+ [
+  "Céline",
+  "Debonnay ?",
+  "44 ans en 1879",
+  "Marchande de légumes à Lille. Elle consent au mariage de sa fille Rosa Céline. Lecture du patronyme à confirmer."
+ ],
+ [
+  "Henri Désiré Joseph",
+  "Gruson",
+  "Lille",
+  "Époux de Joséphine Victoire Gisdal. Jean Baptiste Gruson est cité comme son cousin. Le début de l’acte manque."
  ]
 ]
 const A=[
@@ -1029,9 +1067,9 @@ const A=[
   ]
  ],
  [
-  "18 mars 1867 · Lille",
+  "18 mai 1867 · Lille",
   "Décès d’Henriette Victoire Hendront",
-  "Deux voisins déclarent le 19 mars le décès survenu la veille à cinq heures du soir. L’acte cite son mari et ses parents. L’âge déclaré de 49 ans diffère légèrement des 48 ans révolus calculés depuis juin 1818.",
+  "Deux voisins déclarent le 19 mai le décès survenu la veille à cinq heures du soir. L’acte cite son mari et ses parents. L’âge déclaré de 49 ans diffère légèrement des 48 ans révolus calculés depuis juin 1818. Le mariage de son fils Henri Alfred confirme le 18 mai.",
   [
    57,
    56,
@@ -1235,10 +1273,44 @@ const A=[
    94,
    95
   ]
+ ],
+ [
+  "3 mars 1863 · Lille",
+  "Naissance de Pierre Désiré Joseph Gisdal",
+  "Henri Jean Baptiste Gisdal, 41 ans, déclare à 15 h la naissance de son fils à 5 h le même jour. La mère, Henriette Victoire Hendront, a 44 ans. Les parents habitent rue des Trois-Mollettes.",
+  [
+   60,
+   56,
+   57
+  ]
+ ],
+ [
+  "22 décembre 1879 · Lille",
+  "Mariage d’Henri Alfred Gisdal et Rosa Céline",
+  "Acte n° 1329. Le mariage donne les dates de naissance des époux et nomme les quatre parents. Le père du marié et la mère de la mariée sont présents. Les époux déclarent ne pas avoir fait de contrat de mariage. Le patronyme de Rosa semble se lire Cocheteux ou Cacheteux.",
+  [
+   96,
+   97,
+   56,
+   57,
+   98,
+   99
+  ]
+ ],
+ [
+  "Date à vérifier · Lille",
+  "Mariage de Joséphine Victoire Gisdal et Henri Désiré Joseph Gruson",
+  "La date de naissance de la mariée, le 18 octobre 1818, et les noms de ses deux parents concordent avec sa naissance. Alexandre Gisdal, 40 ans, est cité comme oncle de la mariée. Les deux extraits ne donnent pas la date de célébration.",
+  [
+   88,
+   100,
+   28,
+   29
+  ]
  ]
 ]
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],name=i=>P[i].slice(0,2).join(' '),person=i=>'<button class="person" data-person="'+i+'">'+P[i][0]+'<b>'+P[i][1]+'</b><small>'+P[i][2]+'</small></button>',row=(a,i)=>'<button class="row" data-act="'+i+'"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></button>'
-for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11],sibparents:[28,29],gis:[28,29],hen:[58,59],gh:[56,57],gl:[60,61],lucia:[62,73],ra:[73,74],robertParents:[60,61],aliceParents:[11,6]}))$('#'+id).innerHTML=ids.map(person).join('')
+for(const [id,ids] of Object.entries({r:[0,1],s:[2,3],parents:[4,5],b:[6,11],c:[7,8],h:[9,10],ch:[8,7],jp:[12,13],jb:[11,6],enfants:[39,40],fp:[17,18],ap:[44,45],candidats:[12,13],anc1:[49,50],anc2:[51,52],louis:[14,15],dard:[47,48],inn:[17,18],fratrie:[19,20,41,42,12],jules:[11],sibparents:[28,29],sons:[96,60],rosa:[98,99],alfred:[96,97],gruson:[88,100],gis:[28,29],hen:[58,59],gh:[56,57],gl:[60,61],lucia:[62,73],ra:[73,74],robertParents:[60,61],aliceParents:[11,6]}))$('#'+id).innerHTML=ids.map(person).join('')
 $('#siblings').innerHTML=[30,31,88,56,89,90].map(person).join('')
 for(const [title,parents,children] of [
 ['Avrainville · Famille de Dominique et Reine',[21,22],[23,24]],['Gondreville · 1846',[25,26],[27]],['Lille · Famille Pilot',[80,81],[79]],['Lille · Marié de 1833',[83,84],[82]],['Lille · Famille Goudement',[75,76],[69]],['Lille · Duvinage et Michel',[66,67],[65]],['Lille · Parents d’Antoine Lecocq',[71,72],[68]],['Lille · Enfants d’Alexandre Benjamin Joseph',[36,37],[38,92]],['Lille · Enfants de Jean Baptiste Joseph',[33,34],[35,91]],['Lille · Parents de Julien Désiré',[93,94],[95]]]){
@@ -1249,7 +1321,7 @@ all('nav button').forEach((el,i)=>el.onclick=()=>{all('section').forEach((s,j)=>
 const norm=s=>s.replace(/Sylvain/ig,"Silvain").normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 $('#search').oninput=()=>$('#people').innerHTML=P.map((p,i)=>p && norm(name(i)+(i===62?" Gisdal":"")).includes(norm($('#search').value))?'<button class="row" data-person="'+i+'">'+name(i)+' · '+p[2]+'</button>':'').join('')||'Aucune fiche trouvée.'
 $('#search').oninput()
-const north=[51,52,53,54,55,56,42,43,44,45,46,47,48,35,36,37,38,39,40,41,15,16,17,18,19]
+const north=[57,58,59,51,52,53,54,55,56,42,43,44,45,46,47,48,35,36,37,38,39,40,41,15,16,17,18,19]
 $('#acts').innerHTML='<h3>Fichier familial</h3>'+row(A[49],49)+row(A[50],50)+'<h3>Lille et le Nord</h3>'+north.map(i=>row(A[i],i)).join('')+'<h3>Lorraine</h3>'+A.map((a,i)=>i===8||i>=49||north.includes(i)?'':row(a,i)).join('')+row(A[8],8)
 // Preserve all previous archive IDs, including manually attached personal records.
 const aid=i=>i<9?i:1000+i,pid=i=>i<11?9+i:10000+i
@@ -1274,7 +1346,7 @@ const message=t=>$('#status').textContent=t
 function display(parent,f,remove=false){
 const box=document.createElement('details'),title=document.createElement('summary'),link=document.createElement('a')
 title.textContent=(remove?targets[f.id]+' · ':'')+f.name;box.append(title)
-if(f.data.startsWith('data:image/')){const img=new Image();img.src=f.data;img.alt=f.name;box.append(img)}
+if(f.data.startsWith('data:image/tiff')){box.append('Original TIFF à télécharger · ')}else if(f.data.startsWith('data:image/')){const img=new Image();img.src=f.data;img.alt=f.name;box.append(img)}
 link.download=f.name;link.href=f.data;link.textContent='Télécharger';box.append(link)
 if(remove){const del=document.createElement('button');del.textContent='Retirer';del.onclick=()=>{if(confirm('Retirer cette copie du navigateur ?'))save(docs.filter(x=>x!==f))};box.append(' ',del)}
 parent.append(box)
@@ -1287,11 +1359,11 @@ req.onerror=()=>message('Stockage local indisponible.')
 req.onsuccess=()=>{db=req.result;const read=db.transaction('files').objectStore('files').get('docs');read.onsuccess=()=>{docs=(read.result||[]).map(f=>({...f,id:canonical(f.id)}));render()}}
 function merge(items){
 if(Array.isArray(items))items=items.map(f=>({...f,id:Number.isInteger(f.id)?canonical(f.id):f.id}))
-if(!Array.isArray(items)||!items.every(f=>f&&Number.isInteger(f.id)&&f.id>=0&&Object.hasOwn(targets,f.id)&&typeof f.name==='string'&&typeof f.data==='string'&&/^data:(image\/(webp|jpeg|png)|application\/pdf);base64,[A-Za-z0-9+/]+=*$/.test(f.data)))throw Error()
+if(!Array.isArray(items)||!items.every(f=>f&&Number.isInteger(f.id)&&f.id>=0&&Object.hasOwn(targets,f.id)&&typeof f.name==='string'&&typeof f.data==='string'&&/^data:(image\/(webp|jpeg|png|tiff)|application\/pdf);base64,[A-Za-z0-9+/]+=*$/.test(f.data)))throw Error()
 const next=docs.slice();for(const f of items)if(!next.some(g=>g.id===f.id&&g.data===f.data))next.push(f);save(next)
 }
 $('#restore').onclick=()=>$('#json').click()
 $('#json').onchange=async e=>{try{merge(JSON.parse(await e.target.files[0].text()).documents)}catch{message('Sauvegarde illisible ou incompatible.')}e.target.value=''}
-$('#add').onsubmit=e=>{e.preventDefault();const f=$('#file').files[0],id=Number($('#target').value),reader=new FileReader();reader.onload=()=>{try{merge([{id,name:f.name,data:reader.result}]);$('#file').value=''}catch{message('Formats acceptés : PNG, JPEG, WebP et PDF.')}};reader.readAsDataURL(f)}
+$('#add').onsubmit=e=>{e.preventDefault();const f=$('#file').files[0],id=Number($('#target').value),reader=new FileReader();reader.onload=()=>{try{merge([{id,name:f.name,data:reader.result}]);$('#file').value=''}catch{message('Formats acceptés : PNG, JPEG, WebP, TIFF et PDF.')}};reader.readAsDataURL(f)}
 $('#backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({documents:docs})],{type:'application/json'}));a.download='famille-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 </script></body></html>
